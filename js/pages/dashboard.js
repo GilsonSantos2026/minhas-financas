@@ -1,5 +1,5 @@
 /*! © 2026 Valoris Financial Intelligence. Todos os direitos reservados. Software proprietário: proibido copiar, reutilizar ou criar obras derivadas (veja LICENSE e termos.html). */
-window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{const d=Fin.fmt,g=d.esc,l=Fin.finance,M=(a,s,e,o="")=>`<h2 class="font-semibold flex items-center gap-2 ${o}">${Fin.icones.badge(a,s,"w-7 h-7","w-4 h-4")}${e}</h2>`,w=(a,s="")=>`<section class="bg-white rounded-2xl shadow-sm p-4 sm:p-5 min-w-0 ${s}">${a}</section>`;function O(){const a=Fin.membros;if(!a)return"";const s=a.atual(),e=a.primeiroNome(s),o=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}),t=!s.nome&&!s.foto;return`
+window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{const d=Fin.fmt,g=d.esc,l=Fin.finance,M=(a,s,e,o="")=>`<h2 class="font-semibold flex items-center gap-2 ${o}">${Fin.icones.badge(a,s,"w-7 h-7","w-4 h-4")}${e}</h2>`,w=(a,s="")=>`<section class="bg-white rounded-2xl shadow-sm p-4 sm:p-5 min-w-0 ${s}">${a}</section>`;function H(){const a=Fin.membros;if(!a)return"";const s=a.atual(),e=a.primeiroNome(s),o=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}),t=!s.nome&&!s.foto;return`
       <div class="flex items-center gap-3">
         <a href="#/configuracoes" class="shrink-0 rounded-full hidden md:block" aria-label="Perfil e configurações">${a.avatar(s,{tam:"w-11 h-11",txt:"text-sm",anel:"ring-2 ring-white shadow-sm"})}</a>
         <div class="min-w-0 flex-1">
@@ -7,7 +7,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
           <p class="text-[12.5px] text-slate-500 saudacao-data">${o}${t?' · <a href="#/configuracoes" class="text-prim-700 font-medium hover:underline">Pôr seu nome e foto</a>':""}</p>
         </div>
         <span data-selo-plano class="shrink-0">${Fin.plano?.seloHTML?.()||""}</span>
-      </div>`}function H(a){if(a.length<2)return"";const s=112,e=48,o=4,t=Math.min(...a),m=Math.max(...a),p=m-t||1,u=a.map((c,h)=>[o+h*(s-2*o)/(a.length-1),e-o-(c-t)/p*(e-2*o)]),x=t<0&&m>0?e-o-(0-t)/p*(e-2*o):null,[v,n]=u[u.length-1];return`<svg viewBox="0 0 ${s} ${e}" class="hero-spark w-24 h-11 sm:w-28 sm:h-12 shrink-0" aria-hidden="true" focusable="false">
+      </div>`}function O(a){if(a.length<2)return"";const s=112,e=48,o=4,t=Math.min(...a),m=Math.max(...a),p=m-t||1,u=a.map((c,h)=>[o+h*(s-2*o)/(a.length-1),e-o-(c-t)/p*(e-2*o)]),x=t<0&&m>0?e-o-(0-t)/p*(e-2*o):null,[v,n]=u[u.length-1];return`<svg viewBox="0 0 ${s} ${e}" class="hero-spark w-24 h-11 sm:w-28 sm:h-12 shrink-0" aria-hidden="true" focusable="false">
       ${x!=null?`<line x1="${o}" x2="${s-o}" y1="${x}" y2="${x}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/>`:""}
       <polyline points="${u.map(([c,h])=>`${c.toFixed(1)},${h.toFixed(1)}`).join(" ")}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       ${u.slice(0,-1).map(([c,h])=>`<circle cx="${c.toFixed(1)}" cy="${h.toFixed(1)}" r="2" fill="currentColor" opacity=".75"/>`).join("")}
@@ -25,7 +25,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
             <span class="block text-[2.4rem] leading-tight font-semibold tracking-tight tabular-nums mt-0.5 ${e?"text-rose-200":""}">${d.brl(a.saldo)}</span>
             <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-[12.5px] text-white/80">${u}<span>${p?"toque para fechar":"toque para ver detalhes"}</span></span>
           </span>
-          ${H(o.map(r=>r.saldo))}
+          ${O(o.map(r=>r.saldo))}
         </button>
         <div class="grid grid-cols-3 gap-2 px-3 sm:px-5 pt-3 pb-4">
           ${h("Entrou",d.brl(a.receitas),"bg-emerald-300",'data-filtro-tipo="receita"',"")}
@@ -182,7 +182,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
         <span class="flex-1 min-w-0 truncate">${x.ultimo?`Último backup há <b>${x.dias} dias</b>`:"<b>Sem backup</b> ainda: os dados estão só neste aparelho"}</span>
         <a href="#/dados" class="font-semibold underline shrink-0">Fazer backup</a>
         <button data-act="adiar-backup" class="text-amber-900/60 hover:text-amber-900 shrink-0" aria-label="Esconder até reabrir o app" title="Esconder até reabrir o app">✕</button>
-      </div>`:"",n=!!Fin.modo?.completo?.();Fin.state.dobrasInicio=Fin.state.dobrasInicio||{};const c=i=>Fin.state.dobrasInicio[i]??n,h=t.slice(0,-1).filter(i=>i.despesas>0),f=h.length?h.reduce((i,b)=>i+b.despesas,0)/h.length:0,r=f?(o.despesas-f)/f:null,$=r==null?"Últimos 6 meses":`Saídas ${Math.round(Math.abs(r)*100)}% ${r>=0?"acima":"abaixo"} da média dos meses anteriores`,F=Fin.state.detalharFaturas?l.porCategoriaDetalhada(e):l.porCategoria(e,"despesa"),R=F.reduce((i,b)=>i+b.total,0),S=F.length?`Maior gasto: ${g(F[0].categoria)} (${Math.round(F[0].total/R*100)}%)`:"Sem despesas neste mês",y=u[u.length-1],C=y?[...y.pilares].sort((i,b)=>i.pts-b.pts)[0]:null,_=y?`${y.faixa.nome}${C?` · ponto fraco: ${g(C.nome.toLowerCase())}`:""}`:"",k=l.orcamento(e),E=k.itens.filter(i=>i.pct>1).length,P=k.itens.filter(i=>i.pct>=.8&&i.pct<=1).length,Z=k.itens.length?E?`${E} categoria${E>1?"s":""} acima do limite`:P?`${P} perto do limite`:"Tudo dentro do limite ✓":"Defina limites por categoria",A=(i,b,D,Q,aa,ea)=>`
+      </div>`:"",n=!!Fin.modo?.completo?.();Fin.state.dobrasInicio=Fin.state.dobrasInicio||{};const c=i=>Fin.state.dobrasInicio[i]??n,h=t.slice(0,-1).filter(i=>i.despesas>0),f=h.length?h.reduce((i,b)=>i+b.despesas,0)/h.length:0,r=f?(o.despesas-f)/f:null,$=r==null?"Últimos 6 meses":`Saídas ${Math.round(Math.abs(r)*100)}% ${r>=0?"acima":"abaixo"} da média dos meses anteriores`,F=Fin.state.detalharFaturas?l.porCategoriaDetalhada(e):l.porCategoria(e,"despesa"),R=F.reduce((i,b)=>i+b.total,0),S=F.length?`Maior gasto: ${g(F[0].categoria)} (${Math.round(F[0].total/R*100)}%)`:"Sem despesas neste mês",y=u[u.length-1],C=y?[...y.pilares].sort((i,b)=>i.pts-b.pts)[0]:null,_=y?`${y.faixa.nome}${C?` · ponto fraco: ${g(C.nome.toLowerCase())}`:""}`:"",k=l.orcamento(e),E=k.itens.filter(i=>i.pct>1).length,T=k.itens.filter(i=>i.pct>=.8&&i.pct<=1).length,Z=k.itens.length?E?`${E} categoria${E>1?"s":""} acima do limite`:T?`${T} perto do limite`:"Tudo dentro do limite ✓":"Defina limites por categoria",A=(i,b,D,Q,aa,ea)=>`
       <section class="bg-white rounded-2xl shadow-sm min-w-0 overflow-hidden" data-dobra-sec="${i}">
         <button type="button" data-dobra="${i}" aria-expanded="${c(i)}" class="w-full flex items-center gap-3 px-4 py-3.5 text-left min-h-[64px]">
           ${Fin.icones.badge(b,D,"w-9 h-9","w-[18px] h-[18px]")}
@@ -192,11 +192,12 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
         ${c(i)?`<div class="px-4 pb-4 min-w-0">${ea()}</div>`:""}
       </section>`,K=k.itens.slice(0,4);a.innerHTML=`
       <div class="space-y-4">
-        ${O()}
+        ${H()}
         ${Fin.ui.filtroPessoa()}
         ${Fin.ui.monthNav(e)}
         ${N(o,e)}
         ${Fin.mascote?.cartaoHTML(e)||""}
+        ${Fin.mei?.cartaoHTML()||""}
         ${e===d.currentYM()?z():w(`${M("calendario","amber","Contas a pagar","mb-1")}${B(m,e)}`)}
         ${w(`<div class="flex items-center justify-between gap-2 mb-1">${M("cartao","violet","Faturas do cartão")}<a href="#/cartoes" class="text-sm text-prim-700 font-medium hover:underline">Cartões</a></div>${U(e)}`)}
 
@@ -225,4 +226,4 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
 
         ${V()}
         ${v}
-      </div>`,Fin.mascote?.montar(a),a.querySelector('[data-act="perguntar-ia"]')?.addEventListener("click",()=>Fin.ia.abrirAnalise()),a.querySelector('[data-act="adiar-backup"]')?.addEventListener("click",()=>{Fin.state.backupAdiado=!0,Fin.router.refresh()}),a.querySelector('[data-act="hero"]')?.addEventListener("click",()=>{Fin.state.heroAberto=!(Fin.state.heroAberto??n),Fin.router.refresh()}),a.querySelectorAll("[data-dobra]").forEach(i=>i.addEventListener("click",()=>{const b=i.dataset.dobra;Fin.state.dobrasInicio[b]=!c(b),Fin.router.refresh()})),a.querySelector("#detalhar-faturas")?.addEventListener("change",i=>{Fin.state.detalharFaturas=i.target.checked,Fin.router.refresh()}),a.querySelectorAll('input[name="saude-vista"]').forEach(i=>i.addEventListener("change",b=>{Fin.state.saudeVista=b.target.value,Fin.router.refresh()}));const L=a.querySelector("#chart-hist"),q=a.querySelector("#chart-saude"),T=()=>{L&&Fin.charts.columns(L,t,{series:p,selected:e,label:"Receitas e despesas dos últimos 6 meses",onSelect:i=>{Fin.state.mes=i,Fin.router.render()}}),q&&W(q,u)},j=L||q;if(T(),j){let i=j.clientWidth;const b=new ResizeObserver(()=>requestAnimationFrame(()=>{const D=j.clientWidth;Math.abs(D-i)>1&&(i=D,T())}));b.observe(j),s.addEventListener("abort",()=>b.disconnect())}}return{title:"Início",render:Y}})();
+      </div>`,Fin.mascote?.montar(a),a.querySelector('[data-act="perguntar-ia"]')?.addEventListener("click",()=>Fin.ia.abrirAnalise()),a.querySelector('[data-act="adiar-backup"]')?.addEventListener("click",()=>{Fin.state.backupAdiado=!0,Fin.router.refresh()}),a.querySelector('[data-act="hero"]')?.addEventListener("click",()=>{Fin.state.heroAberto=!(Fin.state.heroAberto??n),Fin.router.refresh()}),a.querySelectorAll("[data-dobra]").forEach(i=>i.addEventListener("click",()=>{const b=i.dataset.dobra;Fin.state.dobrasInicio[b]=!c(b),Fin.router.refresh()})),a.querySelector("#detalhar-faturas")?.addEventListener("change",i=>{Fin.state.detalharFaturas=i.target.checked,Fin.router.refresh()}),a.querySelectorAll('input[name="saude-vista"]').forEach(i=>i.addEventListener("change",b=>{Fin.state.saudeVista=b.target.value,Fin.router.refresh()}));const L=a.querySelector("#chart-hist"),q=a.querySelector("#chart-saude"),P=()=>{L&&Fin.charts.columns(L,t,{series:p,selected:e,label:"Receitas e despesas dos últimos 6 meses",onSelect:i=>{Fin.state.mes=i,Fin.router.render()}}),q&&W(q,u)},j=L||q;if(P(),j){let i=j.clientWidth;const b=new ResizeObserver(()=>requestAnimationFrame(()=>{const D=j.clientWidth;Math.abs(D-i)>1&&(i=D,P())}));b.observe(j),s.addEventListener("abort",()=>b.disconnect())}}return{title:"Início",render:Y}})();
