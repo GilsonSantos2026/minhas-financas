@@ -16,10 +16,10 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.planilha=(()=>{const
       </tr>`}function w(a){const l={rec:0,desp:0,recPago:0,despPago:0,pend:0};for(const s of a){const r=c.conciliar(s);s.tipo==="receita"?(l.rec+=r.lancado,l.recPago+=r.pago):(l.desp+=r.lancado,l.despPago+=r.pago,l.pend+=r.falta)}return l}function L(a){const l=o=>{const d=o==null?"":String(o);return/[";\n]/.test(d)?`"${d.replace(/"/g,'""')}"`:d},s=o=>o==null||o===""?"":Number(o).toFixed(2).replace(".",","),r=[["Competência","Vencimento","Descrição","Categoria","Tipo","Valor lançado","Status","Data do pagamento","Valor pago","Diferença","Forma de pagamento","Observação"]];for(const o of a){const d=c.conciliar(o);r.push([c.competencia(o),i.date(c.dataRef(o)),o.descricao,o.categoria,o.tipo==="receita"?"Receita":"Despesa",s(d.lancado),(P[c.statusEfetivo(o)]||[])[1],o.dataPagamento?i.date(o.dataPagamento):"",d.pago?s(d.pago):"",d.diferenca?s(d.diferenca):"",o.formaPagamento,o.observacao])}return"\uFEFF"+r.map(o=>o.map(l).join(";")).join(`\r
 `)}function T(a,{signal:l}){if(!Fin.storage.hasData()){a.innerHTML=Fin.ui.emptyState("📑","Nada para conferir","Crie lançamentos ou importe sua planilha.");return}const s=c.todos().filter(e=>c.daPessoa(e)),r=Fin.periodo.filtrar(s,t.periodo,Fin.state.mes,t.custom),o=[...new Set(r.map(e=>e.categoria).filter(Boolean))].sort((e,n)=>e.localeCompare(n,"pt-BR")),d=[...new Set(r.map(e=>e.formaPagamento||"—"))].sort((e,n)=>e.localeCompare(n,"pt-BR"));t.categoria&&!o.includes(t.categoria)&&(t.categoria=""),t.forma&&!d.includes(t.forma)&&(t.forma="");const p=(e,n,m)=>`<option value="${u(e)}" ${e===m?"selected":""}>${u(n)}</option>`,x=e=>t.ordem.col===e?t.ordem.dir>0?" ▲":" ▼":"";a.style.maxWidth="none",l.addEventListener("abort",()=>{a.style.maxWidth=""}),a.innerHTML=`
       <div class="space-y-3">
-        <header class="hidden md:block">
-          ${Fin.icones.titulo("tabela","slate","Planilha de conferência",{cls:"text-xl",tam:"w-9 h-9",ic:"w-5 h-5"})}
-          <p class="text-sm text-slate-500">Todos os lançamentos, receitas e despesas, em linhas — filtre e confira.</p>
-        </header>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          ${Fin.pages.lancamentos.visaoHTML("planilha")}
+          <p class="text-sm text-slate-500 hidden md:block">Todos os lançamentos, receitas e despesas, em linhas — filtre e confira.</p>
+        </div>
         ${Fin.ui.filtroPessoa()}
         <section class="bg-white rounded-2xl shadow-sm p-3 space-y-2">
           <div class="flex flex-wrap items-center gap-2">

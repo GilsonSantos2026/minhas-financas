@@ -105,7 +105,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
         ${M("alvo","orange","Orçamento do mês")}
         <a href="#/orcamento" class="text-sm text-prim-700 font-medium hover:underline">Ver tudo (${s.itens.length})</a>
       </div>
-      <ul class="grid md:grid-cols-2 md:gap-x-8 divide-y md:divide-y-0 divide-slate-100">${e.map(Fin.pages.orcamento.linhaHTML).join("")}</ul>`)}const I=[{key:"parcCartao",label:"Parcelas no cartão",color:"#eb6834"},{key:"parcOutras",label:"Outras parcelas",color:"#f2a65a"},{key:"rotativo",label:"Rotativo do cartão",color:"#d03b3b"}];function J(a,s=!1){if(!a.length)return"";const e=a[a.length-1],o=a[Math.max(0,a.length-4)],t=e.score-o.score,m=a.length-1-Math.max(0,a.length-4),p=m>0&&t!==0?`<span class="${t>0?"text-emerald-800":"text-rose-700"} font-medium">${t>0?"▲":"▼"} ${Math.abs(t)} ponto${Math.abs(t)>1?"s":""}</span> em ${m} ${m>1?"meses":"mês"}`:m>0?"estável nos últimos meses":"",u=e.faixa,x=Fin.state.saudeVista||"indice",v=e.dividas,n=e.pilares.map(r=>`
+      <ul class="grid md:grid-cols-2 md:gap-x-8 divide-y md:divide-y-0 divide-slate-100">${e.map(Fin.pages.orcamento.linhaHTML).join("")}</ul>`)}const I=[{key:"parcCartao",label:"Parcelas no cartão",color:"#eb6834"},{key:"parcOutras",label:"Outras parcelas",color:"#f2a65a"},{key:"rotativo",label:"Rotativo do cartão",color:"#d03b3b"}];function X(a,s=!1){if(!a.length)return"";const e=a[a.length-1],o=a[Math.max(0,a.length-4)],t=e.score-o.score,m=a.length-1-Math.max(0,a.length-4),p=m>0&&t!==0?`<span class="${t>0?"text-emerald-800":"text-rose-700"} font-medium">${t>0?"▲":"▼"} ${Math.abs(t)} ponto${Math.abs(t)>1?"s":""}</span> em ${m} ${m>1?"meses":"mês"}`:m>0?"estável nos últimos meses":"",u=e.faixa,x=Fin.state.saudeVista||"indice",v=e.dividas,n=e.pilares.map(r=>`
       <li class="py-2">
         <div class="flex items-center gap-2 text-sm">
           <span aria-hidden="true">${r.icone}</span>
@@ -167,7 +167,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
           </ul>
           <p>Pilar sem dados no mês fica de fora e o índice é proporcional aos demais. Faixas: <b>Saudável</b> 80+, <b>Atenção</b> 40–79, <b>Vulnerável</b> até 39. O mês atual é parcial: usa o previsto até o fim do mês.</p>
         </div>
-      </details>`;return s?f:w(f)}function W(a,s){!a||!s.length||((Fin.state.saudeVista||"indice")==="indice"?Fin.charts.line(a,s.map(e=>({ym:e.ym,valor:e.score,cor:e.faixa.cor,extra:`${e.faixa.icone} ${e.faixa.nome}<br>${e.pilares.map(o=>`${o.icone} ${Math.round(o.pts)}/25`).join(" · ")}`})),{color:"#2a78d6",nome:"Índice",label:"Índice de saúde financeira nos últimos meses",pontos:!0,escala:{min:0,max:100,passo:25},formato:e=>String(Math.round(e)),faixas:[{de:80,ate:100,cor:"#0ca30c"},{de:40,ate:80,cor:"#fab219"},{de:0,ate:40,cor:"#d03b3b"}]}):Fin.charts.columns(a,s.map(e=>({ym:e.ym,parcCartao:e.dividas.futCartao,parcOutras:e.dividas.futOutras,rotativo:e.dividas.rotativo,saldo:e.dividas.estoque,extra:e.comprometimento==null?"":`Parcelas + juros no mês: ${Math.round(e.comprometimento*100)}% da renda`})),{series:I,stacked:!0,totalLabel:"Dívida a vencer",selected:s[s.length-1].ym,label:"Dívida a vencer no fim de cada mês",onSelect:e=>{Fin.state.mes=e,Fin.router.render()}}))}function X(a){return`
+      </details>`;return s?f:w(f)}function J(a,s){!a||!s.length||((Fin.state.saudeVista||"indice")==="indice"?Fin.charts.line(a,s.map(e=>({ym:e.ym,valor:e.score,cor:e.faixa.cor,extra:`${e.faixa.icone} ${e.faixa.nome}<br>${e.pilares.map(o=>`${o.icone} ${Math.round(o.pts)}/25`).join(" · ")}`})),{color:"#2a78d6",nome:"Índice",label:"Índice de saúde financeira nos últimos meses",pontos:!0,escala:{min:0,max:100,passo:25},formato:e=>String(Math.round(e)),faixas:[{de:80,ate:100,cor:"#0ca30c"},{de:40,ate:80,cor:"#fab219"},{de:0,ate:40,cor:"#d03b3b"}]}):Fin.charts.columns(a,s.map(e=>({ym:e.ym,parcCartao:e.dividas.futCartao,parcOutras:e.dividas.futOutras,rotativo:e.dividas.rotativo,saldo:e.dividas.estoque,extra:e.comprometimento==null?"":`Parcelas + juros no mês: ${Math.round(e.comprometimento*100)}% da renda`})),{series:I,stacked:!0,totalLabel:"Dívida a vencer",selected:s[s.length-1].ym,label:"Dívida a vencer no fim de cada mês",onSelect:e=>{Fin.state.mes=e,Fin.router.render()}}))}function W(a){return`
       <details class="mt-3">
         <summary class="text-xs text-slate-500 flex items-center gap-1"><span class="chev">▸</span> Ver tabela</summary>
         <div class="table-wrap mt-2 border border-slate-200 rounded-xl">
@@ -204,21 +204,21 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
         <div class="pt-1">
           <div class="flex items-center justify-between gap-2 mb-2 px-1">
             <h2 class="text-[15px] font-semibold text-slate-800">Análises do mês</h2>
-            <a href="#/relatorios" class="text-sm text-prim-700 font-medium hover:underline">Abrir Análises</a>
+            <a href="#/raiox" class="text-sm text-prim-700 font-medium hover:underline">Abrir Raio-X</a>
           </div>
           <div class="space-y-2.5">
             ${A("hist","barras","blue","Receitas × despesas",$,()=>`
               <div class="flex justify-end mb-2">${Fin.charts.legend(p)}</div>
               <div id="chart-hist" class="w-full min-w-0 overflow-hidden"></div>
               <p class="text-xs text-slate-500 mt-1">Últimos 6 meses · toque em um mês para abri-lo</p>
-              ${X(t)}`)}
+              ${W(t)}`)}
             ${A("cats","pizza","orange","Despesas por categoria",S,()=>`
               <label class="inline-flex items-center gap-2 text-[13px] text-slate-600 cursor-pointer mb-2">
                 <input type="checkbox" id="detalhar-faturas" class="accent-prim-600 w-4 h-4" ${Fin.state.detalharFaturas?"checked":""} />
                 Detalhar faturas do cartão
               </label>
               ${G(e)}`)}
-            ${y?A("saude","pulso","emerald",`Saúde financeira: ${y.score}/100`,_,()=>J(u,!0)):""}
+            ${y?A("saude","pulso","emerald",`Saúde financeira: ${y.score}/100`,_,()=>X(u,!0)):""}
             ${A("orc","alvo","orange","Orçamento do mês",Z,()=>k.itens.length?`<ul class="grid md:grid-cols-2 md:gap-x-8 divide-y md:divide-y-0 divide-slate-100">${K.map(Fin.pages.orcamento.linhaHTML).join("")}</ul>
                  <a href="#/orcamento" class="block text-sm text-prim-700 font-medium pt-2 hover:underline">Ver todo o orçamento (${k.itens.length})</a>`:'<p class="text-sm text-slate-500">Defina limites mensais por categoria e acompanhe aqui.</p><a href="#/orcamento" class="btn btn-ghost mt-2">Definir orçamentos</a>')}
           </div>
@@ -226,4 +226,4 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.dashboard=(()=>{cons
 
         ${V()}
         ${v}
-      </div>`,Fin.mascote?.montar(a),a.querySelector('[data-act="perguntar-ia"]')?.addEventListener("click",()=>Fin.ia.abrirAnalise()),a.querySelector('[data-act="adiar-backup"]')?.addEventListener("click",()=>{Fin.state.backupAdiado=!0,Fin.router.refresh()}),a.querySelector('[data-act="hero"]')?.addEventListener("click",()=>{Fin.state.heroAberto=!(Fin.state.heroAberto??n),Fin.router.refresh()}),a.querySelectorAll("[data-dobra]").forEach(i=>i.addEventListener("click",()=>{const b=i.dataset.dobra;Fin.state.dobrasInicio[b]=!c(b),Fin.router.refresh()})),a.querySelector("#detalhar-faturas")?.addEventListener("change",i=>{Fin.state.detalharFaturas=i.target.checked,Fin.router.refresh()}),a.querySelectorAll('input[name="saude-vista"]').forEach(i=>i.addEventListener("change",b=>{Fin.state.saudeVista=b.target.value,Fin.router.refresh()}));const L=a.querySelector("#chart-hist"),q=a.querySelector("#chart-saude"),P=()=>{L&&Fin.charts.columns(L,t,{series:p,selected:e,label:"Receitas e despesas dos últimos 6 meses",onSelect:i=>{Fin.state.mes=i,Fin.router.render()}}),q&&W(q,u)},j=L||q;if(P(),j){let i=j.clientWidth;const b=new ResizeObserver(()=>requestAnimationFrame(()=>{const D=j.clientWidth;Math.abs(D-i)>1&&(i=D,P())}));b.observe(j),s.addEventListener("abort",()=>b.disconnect())}}return{title:"Início",render:Y}})();
+      </div>`,Fin.mascote?.montar(a),a.querySelector('[data-act="perguntar-ia"]')?.addEventListener("click",()=>Fin.ia.abrirAnalise()),a.querySelector('[data-act="adiar-backup"]')?.addEventListener("click",()=>{Fin.state.backupAdiado=!0,Fin.router.refresh()}),a.querySelector('[data-act="hero"]')?.addEventListener("click",()=>{Fin.state.heroAberto=!(Fin.state.heroAberto??n),Fin.router.refresh()}),a.querySelectorAll("[data-dobra]").forEach(i=>i.addEventListener("click",()=>{const b=i.dataset.dobra;Fin.state.dobrasInicio[b]=!c(b),Fin.router.refresh()})),a.querySelector("#detalhar-faturas")?.addEventListener("change",i=>{Fin.state.detalharFaturas=i.target.checked,Fin.router.refresh()}),a.querySelectorAll('input[name="saude-vista"]').forEach(i=>i.addEventListener("change",b=>{Fin.state.saudeVista=b.target.value,Fin.router.refresh()}));const L=a.querySelector("#chart-hist"),q=a.querySelector("#chart-saude"),P=()=>{L&&Fin.charts.columns(L,t,{series:p,selected:e,label:"Receitas e despesas dos últimos 6 meses",onSelect:i=>{Fin.state.mes=i,Fin.router.render()}}),q&&J(q,u)},j=L||q;if(P(),j){let i=j.clientWidth;const b=new ResizeObserver(()=>requestAnimationFrame(()=>{const D=j.clientWidth;Math.abs(D-i)>1&&(i=D,P())}));b.observe(j),s.addEventListener("abort",()=>b.disconnect())}}return{title:"Início",render:Y}})();

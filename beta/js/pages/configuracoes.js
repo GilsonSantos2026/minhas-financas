@@ -27,7 +27,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.configuracoes=(()=>{
           <span id="perfil-previa" class="font-medium text-slate-800">${o(Fin.membros.saudacao())}${Fin.membros.primeiroNome({...a,nome:n})?`, ${o(Fin.membros.primeiroNome({...a,nome:n}))}`:""}!</span>
         </div>
         <button data-act="salvar-perfil" class="btn btn-primary" ${i.sujo?"":"disabled"}>Salvar perfil</button>
-      </div>`)}function S(){const e=Fin.tema.atual(),i=Fin.tema.porId(e);return v(`
+      </div>`)}function q(){const e=Fin.tema.atual(),i=Fin.tema.porId(e);return v(`
       ${Fin.icones.titulo("paleta","prim","Cor do app",{cls:"mb-1"})}
       <p class="text-sm text-slate-500 mb-4">A primeira, <b>Valoris</b> (azul-marinho com dourado), é a cor da marca e o padrão. Toque em outra se preferir: botões, menu e destaques mudam na hora. As cores de significado
         (pago, atrasado, receitas e despesas nos gráficos) continuam as mesmas.</p>
@@ -66,8 +66,8 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.configuracoes=(()=>{
         <a href="#/dados" class="text-prim-700 font-medium hover:underline">conecte o Google Drive em Dados e backup</a>.</p>`:r=`<p class="text-sm text-slate-600">Você entrou pelo convite de <b>${o(e.titular()||"")}</b>. Vocês veem e editam as mesmas finanças; cada um tem a própria senha.</p>`,v(`
       ${Fin.icones.titulo("usuario","prim","Pessoas (finanças da casa)",{cls:"mb-2"})}
       <ul class="divide-y divide-slate-100 mb-3">${s}</ul>
-      ${q()}
-      ${r}`)}function q(){const e=Fin.cofre.pessoas();if(e.length!==2)return"";const i=Fin.finance.divisao(),[a,n]=e,u=Math.round(i[a.id]),t=Fin.membros,s=r=>o(t.primeiroNome(t.porId(r.id))||r.usuario);return`
+      ${S()}
+      ${r}`)}function S(){const e=Fin.cofre.pessoas();if(e.length!==2)return"";const i=Fin.finance.divisao(),[a,n]=e,u=Math.round(i[a.id]),t=Fin.membros,s=r=>o(t.primeiroNome(t.porId(r.id))||r.usuario);return`
       <div class="rounded-xl bg-slate-50 p-3 mb-3">
         <div class="text-sm font-medium">Divisão das contas dos dois</div>
         <p class="text-xs text-slate-500">Quando uma despesa é paga por “Os dois”, quanto fica com cada um (no filtro por pessoa).</p>
@@ -197,10 +197,13 @@ O código vale até ${new Date(i).toLocaleDateString("pt-BR")} e só pode ser us
           <div id="cfg-perfil">${$(t,a)}</div>
           <div id="cfg-pessoas">${x()}</div>
           <div id="cfg-plano">${Fin.plano.cartaoHTML()}</div>
-          ${S()}
+          ${q()}
           ${v(`${Fin.icones.titulo("barras","prim","Modo de exibição",{cls:"mb-2"})}
             <p class="text-sm text-slate-500 mb-3">No <b>Essencial</b>, o app mostra primeiro o que importa e deixa os detalhes a um toque. No <b>Completo</b>, tudo já vem aberto. Nenhuma função some.</p>
             ${Fin.modo.interruptorHTML()}`)}
+          ${v(`${Fin.icones.titulo("maleta","prim","Menu",{cls:"mb-2"})}
+            <p class="text-sm text-slate-500 mb-3">Escolha o que aparece no menu. Dá para mudar quando quiser.</p>
+            ${Fin.modo.meiHTML()}`)}
           ${Fin.mascote?v(`${Fin.icones.titulo("usuario","prim","Mascotes",{cls:"mb-2"})}
             <p class="text-sm text-slate-500 mb-3">A raposa Val e a moeda Tostão reagem ao seu mês. Se preferir o Início sem eles, desmarque. Vale só neste aparelho.</p>
             ${Fin.mascote.opcaoHTML()}`):""}

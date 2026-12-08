@@ -92,20 +92,22 @@
         </button>
       </div>
       <button data-new-lancamento class="btn btn-primary mx-4 mb-4">＋ Novo lançamento</button>
-      <nav class="flex flex-col gap-1 px-3" aria-label="Principal">
+      <nav class="flex flex-col gap-0.5 px-3" aria-label="Principal">
         <a href="#/dashboard" data-nav="/dashboard" class="side-link"><span data-icone="casa" aria-hidden="true"></span> Início</a>
-        <a href="#/educacao" data-nav="/educacao" class="side-link"><span data-icone="livro" aria-hidden="true"></span> Aprender <span class="ml-auto text-[10px] font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 rounded-full px-1.5 py-0.5">guias</span></a>
-        <a href="#/lancamentos" data-nav="/lancamentos" class="side-link"><span data-icone="recibo" aria-hidden="true"></span> Lançamentos</a>
-        <a href="#/conciliacao" data-nav="/conciliacao" class="side-link"><span data-icone="balanca" aria-hidden="true"></span> Conciliação</a>
-        <a href="#/planilha" data-nav="/planilha" class="side-link"><span data-icone="tabela" aria-hidden="true"></span> Planilha</a>
-        <a href="#/mei" data-nav="/mei" class="side-link"><span data-icone="maleta" aria-hidden="true"></span> Faturamento MEI</a>
+        <h2 class="side-grupo">Finanças pessoais</h2>
+        <a href="#/lancamentos" data-nav="/lancamentos" data-nav-also="/planilha" class="side-link"><span data-icone="recibo" aria-hidden="true"></span> Lançamentos</a>
         <a href="#/cartoes" data-nav="/cartoes" data-nav-also="/importar-fatura" class="side-link"><span data-icone="cartao" aria-hidden="true"></span> Cartões</a>
-        <a href="#/investimentos" data-nav="/investimentos" class="side-link"><span data-icone="alta" aria-hidden="true"></span> Investimentos</a>
-        <a href="#/relatorios" data-nav="/relatorios" class="side-link"><span data-icone="pizza" aria-hidden="true"></span> Análises</a>
         <a href="#/orcamento" data-nav="/orcamento" class="side-link"><span data-icone="alvo" aria-hidden="true"></span> Orçamento</a>
+        <a href="#/raiox" data-nav="/raiox" class="side-link"><span data-icone="pulso" aria-hidden="true"></span> Raio-X</a>
+        <h2 class="side-grupo">Investimentos</h2>
+        <a href="#/investimentos" data-nav="/investimentos" class="side-link"><span data-icone="alta" aria-hidden="true"></span> Investimentos</a>
+        <h2 class="side-grupo" data-so-mei hidden>MEI</h2>
+        <a href="#/mei" data-nav="/mei" data-so-mei hidden class="side-link"><span data-icone="maleta" aria-hidden="true"></span> Faturamento MEI</a>
+        <h2 class="side-grupo">Ajustes</h2>
         <a href="#/categorias" data-nav="/categorias" class="side-link"><span data-icone="etiqueta" aria-hidden="true"></span> Categorias</a>
         <a href="#/dados" data-nav="/dados" class="side-link"><span data-icone="cofreDados" aria-hidden="true"></span> Dados e backup</a>
         <a href="#/configuracoes" data-nav="/configuracoes" class="side-link"><span data-icone="engrenagem" aria-hidden="true"></span> Configurações</a>
+        <a href="#/educacao" data-nav="/educacao" class="side-link side-link-ajuda mt-2"><span data-icone="livro" aria-hidden="true"></span> Aprender <span class="ml-auto text-[10px] font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 rounded-full px-1.5 py-0.5">guias</span></a>
       </nav>
       <div class="mt-auto px-3 pb-4 space-y-2">
         <div id="sync-status-lateral" class="px-3"></div>
@@ -141,12 +143,12 @@
 
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="Principal">
     <a href="#/dashboard" data-nav="/dashboard" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="casa" data-classe="w-6 h-6"></span></span>Início</a>
-    <a href="#/lancamentos" data-nav="/lancamentos" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="recibo" data-classe="w-6 h-6"></span></span>Lançamentos</a>
+    <a href="#/lancamentos" data-nav="/lancamentos" data-nav-also="/planilha" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="recibo" data-classe="w-6 h-6"></span></span>Lançamentos</a>
     <button data-new-lancamento class="tab-link tab-novo" aria-label="Novo (lançamento ou compra no cartão)">
       <span class="tab-fab bg-dest text-dest-sobre" aria-hidden="true"><span data-icone="mais" data-classe="w-7 h-7"></span></span>Novo
     </button>
-    <a href="#/relatorios" data-nav="/relatorios" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="pizza" data-classe="w-6 h-6"></span></span>Análises</a>
-    <a href="#/mais" data-nav="/mais" data-nav-also="/cartoes /importar-fatura /investimentos /conciliacao /planilha /orcamento /categorias /dados /configuracoes /educacao" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="menu" data-classe="w-6 h-6"></span></span>Mais</a>
+    <a href="#/raiox" data-nav="/raiox" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="pulso" data-classe="w-6 h-6"></span></span>Raio-X</a>
+    <a href="#/mais" data-nav="/mais" data-nav-also="/cartoes /importar-fatura /investimentos /mei /orcamento /categorias /dados /configuracoes /educacao" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="menu" data-classe="w-6 h-6"></span></span>Mais</a>
   </nav>
 
   <div id="modal-root"></div>
@@ -154,6 +156,6 @@
   <div id="toast" role="status" aria-live="polite"
     class="hidden fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-50 max-w-[90vw] px-4 py-3 rounded-xl shadow-lg text-sm text-white"></div>
 
-  <script src="js/valoris-3246d62848.min.js"></script>
+  <script src="js/valoris-896ce3d4bc.min.js"></script>
 </body>
 </html>
