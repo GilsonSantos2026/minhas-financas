@@ -40,7 +40,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.educacao=(()=>{const
         <header class="flex items-start gap-3">
           ${Fin.icones.badge("livro","prim","w-11 h-11","w-6 h-6")}
           <div class="flex-1 min-w-0"><h1 class="text-xl font-semibold">Aprender</h1>
-            <p class="text-sm text-slate-500">Guias rápidos sobre orçamento, reserva, investimentos e dívidas. Leituras curtas e trilhas completas de Ações e FIIs — para mudar a forma de cuidar do dinheiro.</p></div>
+            <p class="text-sm text-slate-500">Guias rápidos sobre orçamento, reserva, investimentos e dívidas. Leituras curtas e trilhas completas de Ações, FIIs, Renda fixa e Dívidas — para mudar a forma de cuidar do dinheiro.</p></div>
         </header>
         ${(()=>{const e=c().ARTIGOS.filter(l=>d().has(l.id)).length,t=c().ARTIGOS.length,a=c().ARTIGOS.find(l=>!d().has(l.id));return`<div class="bg-white rounded-2xl shadow-sm p-4 flex items-center gap-4">
             <div class="flex-1 min-w-0">
