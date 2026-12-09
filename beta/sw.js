@@ -10,7 +10,7 @@
  * Ao publicar uma versão nova do app, troque VERSAO: o app mostra "Nova versão disponível".
  * Os DADOS não passam por aqui (ficam no LocalStorage do navegador).
  */
-const VERSAO = 'beta-2026-12-08.2016';
+const VERSAO = 'beta-2026-12-09.1959';
 // Canal beta (…/beta/sw.js): caches com outro prefixo — um canal nunca apaga o cache do outro.
 const BETA = self.location.pathname.includes('/beta/');
 const PFX = BETA ? 'financas-beta' : 'financas';
@@ -18,16 +18,16 @@ const CACHE_APP = `${PFX}-app-${VERSAO}`;
 const CACHE_CDN = `${PFX}-cdn-v1`;
 
 const ARQUIVOS_APP = [
-  './js/valoris-46bd1f352f.min.js', // pacote com os scripts do app (ferramentas/minificar)
+  './js/valoris-d3fd472e31.min.js', // pacote com os scripts do app (ferramentas/minificar)
   './', './index.html', './privacidade.html', './termos.html', './manifest.webmanifest', './css/styles.css', './css/tailwind.css', './css/legal.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
-   './js/canal.js','./js/tema.js',          
+   './js/canal.js','./js/tema.js',           
        
                 
      
      
         
-                   
+                    
    
    
   ...['ok', 'happy', 'warning', 'alert', 'invest'].flatMap((e) => [`./icons/mascotes/${e}-val.webp`, `./icons/mascotes/${e}-tostao.webp`]),
