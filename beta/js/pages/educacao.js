@@ -83,7 +83,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.educacao=(()=>{const
               <h1 class="text-xl sm:text-2xl font-semibold leading-tight">${o(e.titulo)}</h1>
               <p class="text-sm text-slate-500 mt-1">${o(e.resumo)} · ${e.min} min</p>
             </div>
-            ${t.mascote?a.mascote(t.mascote,"w-20 h-20 object-cover shrink-0"):""}
+            ${t.mascote&&!Fin.educacaoExtras.CAPAS.has(e.id)?a.mascote(t.mascote,"w-20 h-20 object-cover shrink-0"):""}
           </div>
           <div class="mt-4 rounded-xl bg-prim-50 p-3">
             <div class="text-xs font-semibold uppercase tracking-wide text-prim-800 mb-1.5">Em 3 pontos</div>
