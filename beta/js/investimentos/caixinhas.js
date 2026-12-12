@@ -40,7 +40,7 @@ window.Fin=window.Fin||{},Fin.caixinhas=(()=>{const d=Fin.fmt,p=d.esc,v=Fin.stor
       <p class="text-xs text-slate-500 px-1">Guardar numa caixinha não cria lançamento nem conta como despesa. O dinheiro das caixinhas entra no patrimônio do Resumo.</p>`:`${t}
         <section class="bg-white rounded-2xl shadow-sm p-5 text-sm text-slate-600 space-y-2">
           <p>Crie uma caixinha para cada objetivo, com o nome que quiser, uma meta e uma barra que enche conforme você guarda.</p>
-          <p>É um <b>espelho</b> do que você guarda no banco (Nubank, Mercado Pago, outros): o dinheiro continua lá, o Valoris registra e acompanha. O valor entra no seu patrimônio.</p>
+          <p>É um <b>espelho</b> do que você guarda no banco (Nubank, Mercado Pago, outros): o dinheiro continua lá, o Tavonti registra e acompanha. O valor entra no seu patrimônio.</p>
           <p class="text-xs text-slate-500">Exemplos: Viagem R$ 8.000 · Troca do carro R$ 20.000 · Presente de Natal R$ 600.</p>
         </section>`}function S(a,e,{excluir:t=!1,salvar:s="Salvar"}={}){const l=Fin.ui.openModal(`
       <form novalidate class="inv-form">

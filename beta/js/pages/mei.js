@@ -191,7 +191,7 @@ window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.mei=(()=>{const o=Fin.fmt,
         ${R(s)}
         ${W(s)}
         ${P(s)}
-        <p class="text-xs text-slate-500 px-1">O Valoris não emite nota fiscal nem substitui o contador: ele registra o que você emitiu no portal e avisa antes de o limite chegar. Confira sempre as regras vigentes no Portal do Empreendedor.</p>
+        <p class="text-xs text-slate-500 px-1">O Tavonti não emite nota fiscal nem substitui o contador: ele registra o que você emitiu no portal e avisa antes de o limite chegar. Confira sempre as regras vigentes no Portal do Empreendedor.</p>
       </div>`;const r=i=>t.querySelector(i);r("[data-nova]").addEventListener("click",()=>H()),r("[data-ajustes]").addEventListener("click",U),r("[data-ler]").addEventListener("click",()=>r("[data-arquivos]").click()),r("[data-arquivos]").addEventListener("change",i=>{i.target.files.length&&Y(i.target.files),i.target.value=""}),r("[data-copiar-ano]")?.addEventListener("click",async()=>{const i=C(s),b=`Resumo MEI ${s.ano} (DASN-SIMEI)
 Receita bruta total: ${o.brl(i.total)}
 Comércio e indústria: ${o.brl(i.comercio)}

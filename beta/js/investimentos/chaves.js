@@ -31,7 +31,7 @@ window.Fin=window.Fin||{},Fin.invChaves=(()=>{const m=Fin.fmt,u=m.esc,h=()=>Fin.
             <div class="font-medium text-sm">Crie sua conta grátis na ${i.nome}</div>
             <p class="text-xs text-slate-500 mt-0.5">${i.passo1}</p>
             <a href="${i.cadastro}" target="_blank" rel="noopener noreferrer" data-ch="abrir" data-id="${t}" class="btn ${n?"btn-ghost":"btn-primary"} !py-1.5 text-sm mt-2 inline-flex">Abrir ${i.nome} &#8599;&#xFE0E;</a>
-            ${n?"":'<p class="text-[11px] text-slate-400 mt-1">Abre numa nova aba. Depois volte aqui: o Valoris fica aberto.</p>'}
+            ${n?"":'<p class="text-[11px] text-slate-400 mt-1">Abre numa nova aba. Depois volte aqui: o Tavonti fica aberto.</p>'}
           </div></li>
         <li class="flex gap-3">${v(2,d,n&&!d)}
           <div class="flex-1 min-w-0">
@@ -65,7 +65,7 @@ window.Fin=window.Fin||{},Fin.invChaves=(()=>{const m=Fin.fmt,u=m.esc,h=()=>Fin.
           <div class="rounded-xl bg-white/10 px-2 py-2"><b class="block text-[13px]">⚡ Sozinho</b>preço sempre em dia</div>
         </div>
       </div>
-      ${s?'<p class="text-xs bg-amber-50 text-amber-900 rounded-xl px-3 py-2"><span aria-hidden="true">ⓘ</span> No plano Gratuito do Valoris, os preços são atualizados pelo botão, 1 vez por dia. A busca automática ao abrir a tela é do plano pago.</p>':""}
+      ${s?'<p class="text-xs bg-amber-50 text-amber-900 rounded-xl px-3 py-2"><span aria-hidden="true">ⓘ</span> No plano Gratuito do Tavonti, os preços são atualizados pelo botão, 1 vez por dia. A busca automática ao abrir a tela é do plano pago.</p>':""}
       ${c.map(e=>$(e,r[e],t)).join("")}
       <details class="text-xs text-slate-500">
         <summary class="cursor-pointer">Por que preciso de uma chave?</summary>
