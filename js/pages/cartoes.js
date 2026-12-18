@@ -1,112 +1,165 @@
 /*! © 2026 Valoris Financial Intelligence. Todos os direitos reservados. Software proprietário: proibido copiar, reutilizar ou criar obras derivadas (veja LICENSE e termos.html). */
-window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.cartoes=(()=>{const e=Fin.fmt,m=e.esc,o=Fin.finance;function j(d,i){return`
+window.Fin=window.Fin||{},Fin.pages=Fin.pages||{},Fin.pages.cartoes=(()=>{const o=Fin.fmt,p=o.esc,r=Fin.finance;function k(l,n){return`
       <div class="chips flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0" role="tablist" aria-label="Cartões">
-        ${d.map(r=>`
-          <button role="tab" aria-selected="${r.nome===i}" data-cartao="${m(r.nome)}"
-            class="chip ${r.nome===i?"is-active":""}"><span aria-hidden="true">💳</span>${m(r.nome)}</button>`).join("")}
+        <button role="tab" aria-selected="${!n}" data-cartao="" class="chip ${n?"":"is-active"}"><span aria-hidden="true">▦</span>Todos</button>
+        ${l.map(i=>`
+          <button role="tab" aria-selected="${i.nome===n}" data-cartao="${p(i.nome)}"
+            class="chip ${i.nome===n?"is-active":""}"><span aria-hidden="true">💳</span>${p(i.nome)}</button>`).join("")}
         <button data-act="novo-cartao" class="chip" aria-label="Adicionar cartão">＋ Cartão</button>
-      </div>`}function y(d,i,r){const a=o.pagamentoDaFatura(d,i);if(!a)return r?`
+      </div>`}const C=[{g:"linear-gradient(135deg,#1e2b4a,#3b3f8f 60%,#6a5acd)",c:"#4a54c8"},{g:"linear-gradient(135deg,#f08a3c,#f5b369 70%,#f7c98a)",c:"#f08a3c"},{g:"linear-gradient(135deg,#1fa392,#56c9b8 70%,#8ee0d1)",c:"#1fa392"},{g:"linear-gradient(135deg,#c2306a,#e0629a 70%,#f0a0c3)",c:"#d6457a"},{g:"linear-gradient(135deg,#2a6fd1,#5a9be8 70%,#9cc4f2)",c:"#3b7be8"},{g:"linear-gradient(135deg,#5b6577,#8a94a8 70%,#b9c0cd)",c:"#7c879f"}],j=(l,n)=>C[Math.max(0,l.indexOf(n))%C.length];function D(l,n,i){if(!i)return{rotulo:"Sem fatura",tom:"neutro"};const a=r.pagamentoDaFatura(l,n),s=a?r.statusEfetivo(a):null;return s==="pago"?{rotulo:"Paga",tom:"ok"}:s==="parcial"?{rotulo:"Paga em parte",tom:"atencao"}:s==="atrasado"?{rotulo:"Atrasada",tom:"ruim"}:(l.limite?r.limiteUsado(l.nome)/l.limite*100:0)>=90?{rotulo:"Quase no limite",tom:"atencao"}:{rotulo:"Em aberto",tom:"neutro"}}function I(l,n){const i=l.map(t=>{const b=r.soma(r.comprasDaFatura(t.nome,n)),v=t.limite?r.limiteUsado(t.nome):0;return{k:t,total:b,usado:v,pct:t.limite?Math.min(100,v/t.limite*100):0,venc:r.vencimentoFatura(t,n),st:D(t,n,b),cor:j(l,t)}}),a=r.soma(i,t=>t.total),s=i.filter(t=>t.k.limite),e=s.reduce((t,b)=>t+b.k.limite,0),c=s.reduce((t,b)=>t+b.usado,0),d=o.todayISO(),m=i.filter(t=>t.total>0&&t.venc&&t.st.rotulo!=="Paga").sort((t,b)=>t.venc.localeCompare(b.venc)),h=m.find(t=>t.venc>=d)||m[0]||null,g=t=>`${t.slice(8,10)}/${t.slice(5,7)}`,f=r.faturaPorCategoria(null,n).filter(t=>t.total>0).slice(0,6),x=(t,b,v="")=>`
+      <div class="bg-white rounded-2xl shadow-sm px-3.5 py-3 min-w-0">
+        <div class="text-[12px] text-slate-500 truncate">${t}</div>
+        <div class="text-[17px] sm:text-lg font-semibold tabular-nums truncate">${b}</div>${v}
+      </div>`,w=t=>`<span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold border border-white/40 bg-white/20">${t.tom==="ruim"?"! ":t.tom==="ok"?"✓ ":""}${t.rotulo}</span>`,$=i.map(t=>`
+      <button type="button" data-cartao="${p(t.k.nome)}" class="text-left text-white rounded-3xl p-4 shadow-md transition active:scale-[.99] min-w-0" style="background:${t.cor.g}" aria-label="Abrir ${p(t.k.nome)}">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-6 rounded-md shrink-0" style="background:linear-gradient(135deg,#f3dfa6,#c6a45c)" aria-hidden="true"></span>
+          <span class="font-semibold truncate">${p(t.k.nome)}</span>
+        </div>
+        <div class="text-[1.65rem] leading-tight font-semibold tabular-nums mt-3">${o.brl(t.total)}</div>
+        <div class="text-[12px] text-white/85">${t.venc?`Vence ${g(t.venc)}`:"Vencimento não configurado"}</div>
+        ${t.k.limite?`<div class="h-1.5 rounded-full bg-white/30 overflow-hidden mt-3" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(t.pct)}" aria-label="Limite usado"><div class="h-full rounded-full bg-white" style="width:${t.pct}%"></div></div>`:'<div class="mt-3"></div>'}
+        <div class="flex items-center justify-between gap-2 mt-2">${w(t.st)}<span class="text-[12px] tabular-nums">${t.k.limite?`${Math.round(t.pct)}% do limite`:"sem limite"}</span></div>
+      </button>`).join(""),M=m.length?m.map(t=>`
+      <li class="flex items-center gap-3 py-2.5">
+        <span class="w-11 h-7 rounded-lg shrink-0" style="background:${t.cor.g}" aria-hidden="true"></span>
+        <button type="button" data-cartao="${p(t.k.nome)}" class="flex-1 min-w-0 text-left"><div class="text-sm font-medium truncate">${p(t.k.nome)}</div><div class="text-xs text-slate-500">Vence ${g(t.venc)} · ${t.st.rotulo}</div></button>
+        <div class="text-sm font-semibold tabular-nums shrink-0">${o.brl(t.total)}</div>
+      </li>`).join(""):'<li class="py-2 text-sm text-slate-500">Nenhuma fatura em aberto neste mês.</li>';return`
+      <div class="space-y-4">
+        ${k(l,null)}
+        ${Fin.ui.monthNav(n)}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          ${x("Faturas do mês",o.brl(a))}
+          ${x("Limite usado",e?`${Math.round(c/e*100)}%`:"—",e?`<div class="h-1 rounded-full bg-slate-200 mt-1.5 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100,c/e*100)}%;background:#c6a45c"></div></div>`:"")}
+          ${x("Disponível",e?o.brl(Math.max(0,e-c)):"—")}
+          ${x("Próximo vencimento",h?g(h.venc):"—")}
+        </div>
+        <div>
+          <h2 class="text-[15px] font-semibold text-slate-800 px-1 mb-2">Meus cartões</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${$}</div>
+        </div>
+        <section class="bg-white rounded-2xl shadow-sm p-4 space-y-2">
+          <h2 class="text-[15px] font-semibold text-slate-800">Faturas dos últimos 6 meses</h2>
+          <div id="cartoes-legenda"></div>
+          <div id="cartoes-grafico" class="w-full"></div>
+        </section>
+        ${f.length?`
+        <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3">
+          <h2 class="text-[15px] font-semibold text-slate-800">Gastos por categoria</h2>
+          <ul class="space-y-2.5">${f.map(t=>`
+            <li class="flex items-center gap-3 text-sm">
+              ${Fin.ui.catIcon(t.icone,t.categoria,"despesa")}
+              <span class="w-28 sm:w-36 truncate">${p(t.categoria)}</span>
+              <span class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden"><span class="block h-full rounded-full" style="width:${Math.max(2,t.total/f[0].total*100)}%;background:${Fin.charts.SERIES.categoria}"></span></span>
+              <span class="tabular-nums font-medium whitespace-nowrap">${o.brl(t.total)}</span>
+            </li>`).join("")}</ul>
+        </section>`:""}
+        <section class="bg-white rounded-2xl shadow-sm p-4">
+          <h2 class="text-[15px] font-semibold text-slate-800">Próximos vencimentos</h2>
+          <ul class="divide-y divide-slate-100 mt-1">${M}</ul>
+        </section>
+      </div>`}function L(l,n,i){const a=l.querySelector("#cartoes-grafico");if(!a)return;const s=n.map(c=>({key:c.id,label:c.nome,color:j(n,c).c})),e=[-5,-4,-3,-2,-1,0].map(c=>{const d=o.addMonths(i,c);return{ym:d,...Object.fromEntries(n.map(m=>[m.id,r.soma(r.comprasDaFatura(m.nome,d))]))}});l.querySelector("#cartoes-legenda").innerHTML=Fin.charts.legend(s),Fin.charts.columns(a,e,{series:s,stacked:!0,selected:i,label:"Faturas por cartão nos últimos 6 meses",onSelect:c=>{Fin.state.mes=c,Fin.router.render()}})}function A(l,n,i){const a=r.pagamentoDaFatura(l,n);if(!a)return i?`
         <div class="flex flex-wrap items-center gap-3 bg-amber-50 rounded-xl px-3 py-2.5 text-sm">
           <span class="flex-1 min-w-[12rem]"><span aria-hidden="true">!</span> Nenhum lançamento de pagamento desta fatura.</span>
           <button data-act="sync" class="btn btn-ghost !py-1.5 !bg-white">Lançar pagamento</button>
-        </div>`:"";const s=o.valor(a),t=Math.round((r-(a.valorPrevisto??s))*100)/100,n=o.statusEfetivo(a),l=["aberto","atrasado"].includes(n)&&!a.pagamentos?.length,p=a.pagamentos?.length||0,h=a.vencimento?e.date(a.vencimento):"";return`
+        </div>`:"";const s=r.valor(a),e=Math.round((i-(a.valorPrevisto??s))*100)/100,c=r.statusEfetivo(a),d=["aberto","atrasado"].includes(c)&&!a.pagamentos?.length,m=a.pagamentos?.length||0,h=a.vencimento?o.date(a.vencimento):"";return`
       <div class="bg-slate-50 rounded-xl px-3 py-2.5 text-sm space-y-2">
         <div class="flex items-center gap-3" data-edit="${a.id}" role="button" tabindex="0" aria-label="Abrir lançamento de pagamento">
-          <span class="flex-1 min-w-0">${n==="pago"||n==="parcial"?"Pagamento":"A pagar"}: ${o.faturaParcial(a)?`pagou <b class="tabular-nums text-rose-700">${e.brl(a.valorPago)}</b> de <b class="tabular-nums">${e.brl(a.valorPrevisto)}</b>`:`<b class="tabular-nums">${e.brl(s)}</b>`}
-            <span class="text-slate-500 truncate">· ${p>1?`em ${p} pagamentos`:n==="pago"||n==="parcial"?m(a.descricao):`vence ${h}, em Lançamentos`}</span></span>
+          <span class="flex-1 min-w-0">${c==="pago"||c==="parcial"?"Pagamento":"A pagar"}: ${r.faturaParcial(a)?`pagou <b class="tabular-nums text-rose-700">${o.brl(a.valorPago)}</b> de <b class="tabular-nums">${o.brl(a.valorPrevisto)}</b>`:`<b class="tabular-nums">${o.brl(s)}</b>`}
+            <span class="text-slate-500 truncate">· ${m>1?`em ${m} pagamentos`:c==="pago"||c==="parcial"?p(a.descricao):`vence ${h}, em Lançamentos`}</span></span>
           ${Fin.ui.statusPill(a)}
         </div>
-        ${["aberto","atrasado","parcial"].includes(n)?`
-          <button type="button" data-edit="${a.id}" class="btn btn-ghost !py-1.5 !bg-white w-full">${n==="parcial"?"Registrar outro pagamento":"Registrar pagamento"}</button>`:""}
-        ${Math.abs(t)>=.01?`
+        ${["aberto","atrasado","parcial"].includes(c)?`
+          <button type="button" data-edit="${a.id}" class="btn btn-ghost !py-1.5 !bg-white w-full">${c==="parcial"?"Registrar outro pagamento":"Registrar pagamento"}</button>`:""}
+        ${Math.abs(e)>=.01?`
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 border-t border-slate-200 pt-2">
-            <span class="flex-1 min-w-[12rem]">Compras somam ${e.brl(r)} (${t>0?"+":"−"}${e.brl(Math.abs(t))} em relação ao lançamento).</span>
-            ${l?`<button data-act="sync" class="text-prim-700 font-semibold hover:underline">Atualizar para ${e.brl(r)}</button>`:""}
+            <span class="flex-1 min-w-[12rem]">Compras somam ${o.brl(i)} (${e>0?"+":"−"}${o.brl(Math.abs(e))} em relação ao lançamento).</span>
+            ${d?`<button data-act="sync" class="text-prim-700 font-semibold hover:underline">Atualizar para ${o.brl(i)}</button>`:""}
           </div>`:""}
       </div>
-      ${o.faturaParcial(a)?Fin.ui.alertaRotativo(o.faturaParcial(a)):""}`}function L(d){const i=o.rotativo(d.nome,e.currentYM()),r=Math.round((i.encargos+i.pagoAMais)*100)/100,a=i.parciais.length;if(!a&&!r)return o.todos().filter(p=>o.isPagamentoFatura(p)&&o.statusEfetivo(p)==="pago"&&o.pagamentoDaFatura(d,o.competencia(p))?.id===p.id).length>=3?'<p class="text-xs text-emerald-800 bg-emerald-50 rounded-xl px-3 py-2"><span aria-hidden="true">✓</span> Fatura paga inteira nos últimos 12 meses — sem juros de rotativo.</p>':"";const s=a>=3,t=i.parciais.map(l=>`
-      <li class="flex items-center gap-2 py-1.5" data-edit="${l.l.id}" role="button" tabindex="0">
-        <span class="w-16 shrink-0 text-slate-500">${e.monthShort(l.competencia)}</span>
-        <span class="flex-1 min-w-0 truncate">pagou ${e.brl(l.pago)} de ${e.brl(l.devido)}</span>
-        <span class="shrink-0 font-medium text-rose-700 tabular-nums">−${e.brl(l.falta)}</span>
-      </li>`).join(""),n=i.itensEncargo.slice().sort((l,p)=>p.fatura.localeCompare(l.fatura)).map(l=>`
+      ${r.faturaParcial(a)?Fin.ui.alertaRotativo(r.faturaParcial(a)):""}`}function O(l){const n=r.rotativo(l.nome,o.currentYM()),i=Math.round((n.encargos+n.pagoAMais)*100)/100,a=n.parciais.length;if(!a&&!i)return r.todos().filter(m=>r.isPagamentoFatura(m)&&r.statusEfetivo(m)==="pago"&&r.pagamentoDaFatura(l,r.competencia(m))?.id===m.id).length>=3?'<p class="text-xs text-emerald-800 bg-emerald-50 rounded-xl px-3 py-2"><span aria-hidden="true">✓</span> Fatura paga inteira nos últimos 12 meses — sem juros de rotativo.</p>':"";const s=a>=3,e=n.parciais.map(d=>`
+      <li class="flex items-center gap-2 py-1.5" data-edit="${d.l.id}" role="button" tabindex="0">
+        <span class="w-16 shrink-0 text-slate-500">${o.monthShort(d.competencia)}</span>
+        <span class="flex-1 min-w-0 truncate">pagou ${o.brl(d.pago)} de ${o.brl(d.devido)}</span>
+        <span class="shrink-0 font-medium text-rose-700 tabular-nums">−${o.brl(d.falta)}</span>
+      </li>`).join(""),c=n.itensEncargo.slice().sort((d,m)=>m.fatura.localeCompare(d.fatura)).map(d=>`
       <li class="flex items-center gap-2 py-1.5">
-        <span class="w-16 shrink-0 text-slate-500">${e.monthShort(l.fatura)}</span>
-        <span class="flex-1 min-w-0 truncate">${m(l.descricao)}</span>
-        <span class="shrink-0 font-medium tabular-nums">${e.brl(l.valor)}</span>
+        <span class="w-16 shrink-0 text-slate-500">${o.monthShort(d.fatura)}</span>
+        <span class="flex-1 min-w-0 truncate">${p(d.descricao)}</span>
+        <span class="shrink-0 font-medium tabular-nums">${o.brl(d.valor)}</span>
       </li>`).join("");return`
       <details class="rounded-xl ${s?"bg-rose-50 text-rose-900":"bg-amber-50 text-amber-900"} px-3 py-2.5 text-sm">
         <summary class="flex items-start gap-2">
           <span aria-hidden="true">${s?"!":"◐"}</span>
           <span class="flex-1">
-            <b>Rotativo nos últimos 12 meses:</b> ${a} fatura${a===1?"":"s"} paga${a===1?"":"s"} a menos${a?` (${e.brl(i.totalFalta)} ficaram para trás)`:""}${r?` · <b>${e.brl(r)}</b> em juros, IOF e multa`:""}.
+            <b>Rotativo nos últimos 12 meses:</b> ${a} fatura${a===1?"":"s"} paga${a===1?"":"s"} a menos${a?` (${o.brl(n.totalFalta)} ficaram para trás)`:""}${i?` · <b>${o.brl(i)}</b> em juros, IOF e multa`:""}.
             ${s?'<span class="block text-xs mt-0.5">Está virando hábito: esses juros são o gasto mais caro do orçamento.</span>':""}
           </span>
           <span class="chev text-xs mt-0.5" aria-hidden="true">▸</span>
         </summary>
         <div class="mt-2 space-y-2 text-xs">
-          ${t?`<div><div class="font-semibold mb-0.5">Faturas pagas a menos</div><ul class="divide-y divide-black/5">${t}</ul></div>`:""}
-          ${n?`<div><div class="font-semibold mb-0.5">Juros, IOF e multa cobrados nas faturas</div><ul class="divide-y divide-black/5">${n}</ul></div>`:""}
-          ${i.pagoAMais?`<p>Pago acima do lançado (juros/multa por atraso): <b>${e.brl(i.pagoAMais)}</b>.</p>`:""}
+          ${e?`<div><div class="font-semibold mb-0.5">Faturas pagas a menos</div><ul class="divide-y divide-black/5">${e}</ul></div>`:""}
+          ${c?`<div><div class="font-semibold mb-0.5">Juros, IOF e multa cobrados nas faturas</div><ul class="divide-y divide-black/5">${c}</ul></div>`:""}
+          ${n.pagoAMais?`<p>Pago acima do lançado (juros/multa por atraso): <b>${o.brl(n.pagoAMais)}</b>.</p>`:""}
           <p class="opacity-80">Juros e encargos são lidos das compras da fatura com “juros”, “encargos”, “IOF”, “multa”, “mora” ou “rotativo” na descrição.</p>
         </div>
-      </details>`}function k(d){if(!d.length)return Fin.ui.emptyState("🧾","Nenhuma compra nesta fatura","Use “Nova compra” para lançar.");const i=new Map,r=a=>{let s=String(a.observacao||"").replace(/(^|\s*·\s*)Importado de .+$/,"");return a.portador&&(s=s.split(" · ").filter(t=>t.trim()!==a.portador).join(" · ")),s.trim()};return[...d].sort((a,s)=>(a.data||"").localeCompare(s.data||"")).forEach(a=>{i.has(a.data)||i.set(a.data,[]),i.get(a.data).push(a)}),[...i.entries()].map(([a,s])=>`
+      </details>`}function z(l){if(!l.length)return Fin.ui.emptyState("🧾","Nenhuma compra nesta fatura","Use “Nova compra” para lançar.");const n=new Map,i=a=>{let s=String(a.observacao||"").replace(/(^|\s*·\s*)Importado de .+$/,"");return a.portador&&(s=s.split(" · ").filter(e=>e.trim()!==a.portador).join(" · ")),s.trim()};return[...l].sort((a,s)=>(a.data||"").localeCompare(s.data||"")).forEach(a=>{n.has(a.data)||n.set(a.data,[]),n.get(a.data).push(a)}),[...n.entries()].map(([a,s])=>`
       <section>
-        <h3 class="text-xs font-medium text-slate-500 uppercase tracking-wide px-1 mb-1.5">${e.dayLabel(a)}</h3>
-        <ul class="bg-white rounded-2xl shadow-sm divide-y divide-slate-100 overflow-hidden">${s.map(t=>`
-          <li class="lanc-item flex items-center gap-3 px-3 sm:px-4 py-3" data-edit-compra="${t.id}" role="button" tabindex="0" aria-label="Editar ${m(t.descricao)}">
-            ${Fin.ui.catIcon(t.categoriaIcone,t.categoria,"despesa")}
+        <h3 class="text-xs font-medium text-slate-500 uppercase tracking-wide px-1 mb-1.5">${o.dayLabel(a)}</h3>
+        <ul class="bg-white rounded-2xl shadow-sm divide-y divide-slate-100 overflow-hidden">${s.map(e=>`
+          <li class="lanc-item flex items-center gap-3 px-3 sm:px-4 py-3" data-edit-compra="${e.id}" role="button" tabindex="0" aria-label="Editar ${p(e.descricao)}">
+            ${Fin.ui.catIcon(e.categoriaIcone,e.categoria,"despesa")}
             <div class="flex-1 min-w-0">
-              <div class="text-sm font-medium truncate">${m(t.descricao||t.categoria)}</div>
-              <div class="text-xs text-slate-500 truncate">${m(t.categoria)}${r(t)?` · <span class="text-slate-600">${m(r(t))}</span>`:""}${t.via?` · <span class="font-semibold ${t.via==="virtual"?"text-sky-700":"text-amber-700"}" title="${m(t.portador||"")}">${t.via==="virtual"?"cartão virtual":"cartão adicional"}</span>`:""}</div>
+              <div class="text-sm font-medium truncate">${p(e.descricao||e.categoria)}</div>
+              <div class="text-xs text-slate-500 truncate">${p(e.categoria)}${i(e)?` · <span class="text-slate-600">${p(i(e))}</span>`:""}${e.via?` · <span class="font-semibold ${e.via==="virtual"?"text-sky-700":"text-amber-700"}" title="${p(e.portador||"")}">${e.via==="virtual"?"cartão virtual":"cartão adicional"}</span>`:""}</div>
             </div>
             <div class="text-right shrink-0">
-              <div class="text-sm font-semibold tabular-nums ${t.valor<0?"text-emerald-700":""}">${e.brl(t.valor)}</div>
-              ${t.parcela?`<div class="text-[11px] text-slate-500">parcela ${t.parcela.atual}/${t.parcela.total}</div>`:""}
+              <div class="text-sm font-semibold tabular-nums ${e.valor<0?"text-emerald-700":""}">${o.brl(e.valor)}</div>
+              ${e.parcela?`<div class="text-[11px] text-slate-500">parcela ${e.parcela.atual}/${e.parcela.total}</div>`:""}
             </div>
           </li>`).join("")}
         </ul>
-      </section>`).join("")}function A(d,{signal:i}){const r=o.cartoes();if(!r.length)d.innerHTML=Fin.ui.emptyState("💳","Nenhum cartão cadastrado","Cadastre seus cartões para acompanhar faturas, parcelas e limite.",'<button data-act="novo-cartao" class="btn btn-primary">＋ Cadastrar cartão</button>');else{if(!r.some(c=>c.nome===Fin.state.cartao)){const c=r.map(v=>[v.nome,o.soma(o.comprasDaFatura(v.nome,Fin.state.mes))]);Fin.state.cartao=c.sort((v,I)=>I[1]-v[1])[0][0]}const a=r.find(c=>c.nome===Fin.state.cartao),s=Fin.state.mes,t=o.comprasDaFatura(a.nome,s),n=o.soma(t),l=o.vencimentoFatura(a,s),{diaFechamento:p}=o.diasDaFatura(a,s),h=s>=e.currentYM(),b=o.faturaPorCategoria(a.nome,s),$=t.filter(c=>c.parcela&&c.parcela.total>1).length,M=Fin.storage.list("cartaoCompras").filter(c=>c.cartao===a.nome).length,C=o.pagamentoDaFatura(a,s),F=C?o.statusEfetivo(C):null,E=n?F==="pago"?'<span class="rounded-full bg-emerald-400/20 text-emerald-100 px-2.5 py-0.5 text-xs font-semibold">✓ Paga</span>':F==="parcial"?'<span class="rounded-full bg-amber-400/25 text-amber-100 px-2.5 py-0.5 text-xs font-semibold">Paga em parte</span>':F==="atrasado"?'<span class="rounded-full bg-rose-400/25 text-rose-100 px-2.5 py-0.5 text-xs font-semibold">! Atrasada</span>':'<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold">Em aberto</span>':"",g=o.soma(o.comprasDaFatura(a.nome,e.addMonths(s,-1))),x=g>0?(n-g)/g:null,P=x==null||Math.abs(x)<.05?g>0?`Parecida com a fatura de ${e.monthShort(e.addMonths(s,-1))}`:"":`${Math.round(Math.abs(x)*100)}% ${x>0?"maior":"menor"} que a fatura de ${e.monthShort(e.addMonths(s,-1))}`,f=a.limite?o.limiteUsado(a.nome):0,u=a.limite?Math.min(100,f/a.limite*100):0,D=u>=90?"#fb7185":u>=70?"#fbbf24":"#c6a45c",w=b.length?b[0]:null,S=w&&n>0?`Maior gasto: ${m(w.categoria)} (${Math.round(w.total/n*100)}%)`:"";d.innerHTML=`
+      </section>`).join("")}function N(l,{signal:n}){const i=r.cartoes();if(!i.length)l.innerHTML=Fin.ui.emptyState("💳","Nenhum cartão cadastrado","Cadastre seus cartões para acompanhar faturas, parcelas e limite.",'<button data-act="novo-cartao" class="btn btn-primary">＋ Cadastrar cartão</button>');else{if(!i.some(u=>u.nome===Fin.state.cartao)){Fin.state.cartao=null,l.innerHTML=I(i,Fin.state.mes),L(l,i,Fin.state.mes);const u=l.querySelector("#cartoes-grafico");if(u&&window.ResizeObserver){let S=u.clientWidth;const T=new ResizeObserver(()=>requestAnimationFrame(()=>{!u.isConnected||u.clientWidth===S||(S=u.clientWidth,L(l,i,Fin.state.mes))}));T.observe(u),n.addEventListener("abort",()=>T.disconnect())}E(l,n);return}const a=i.find(u=>u.nome===Fin.state.cartao),s=Fin.state.mes,e=r.comprasDaFatura(a.nome,s),c=r.soma(e),d=r.vencimentoFatura(a,s),{diaFechamento:m}=r.diasDaFatura(a,s),h=s>=o.currentYM(),g=r.faturaPorCategoria(a.nome,s),f=e.filter(u=>u.parcela&&u.parcela.total>1).length,x=Fin.storage.list("cartaoCompras").filter(u=>u.cartao===a.nome).length,w=r.pagamentoDaFatura(a,s),$=w?r.statusEfetivo(w):null,M=c?$==="pago"?'<span class="rounded-full bg-emerald-400/20 text-emerald-100 px-2.5 py-0.5 text-xs font-semibold">✓ Paga</span>':$==="parcial"?'<span class="rounded-full bg-amber-400/25 text-amber-100 px-2.5 py-0.5 text-xs font-semibold">Paga em parte</span>':$==="atrasado"?'<span class="rounded-full bg-rose-400/25 text-rose-100 px-2.5 py-0.5 text-xs font-semibold">! Atrasada</span>':'<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold">Em aberto</span>':"",t=r.soma(r.comprasDaFatura(a.nome,o.addMonths(s,-1))),b=t>0?(c-t)/t:null,v=b==null||Math.abs(b)<.05?t>0?`Parecida com a fatura de ${o.monthShort(o.addMonths(s,-1))}`:"":`${Math.round(Math.abs(b)*100)}% ${b>0?"maior":"menor"} que a fatura de ${o.monthShort(o.addMonths(s,-1))}`,F=a.limite?r.limiteUsado(a.nome):0,y=a.limite?Math.min(100,F/a.limite*100):0,P=g.length?g[0]:null,q=P&&c>0?`Maior gasto: ${p(P.categoria)} (${Math.round(P.total/c*100)}%)`:"";l.innerHTML=`
         <div class="space-y-4">
-          ${j(r,a.nome)}
+          ${k(i,a.nome)}
           ${Fin.ui.monthNav(s)}
 
-          <section class="hero-topo text-white rounded-3xl shadow-sm p-4 sm:p-5 space-y-3 min-w-0">
+          <button type="button" data-act="todos" class="text-sm font-semibold text-prim-700 hover:underline px-1">← Todos os cartões</button>
+          <section class="text-white rounded-[1.75rem] shadow-lg p-5 space-y-3 min-w-0" style="background:linear-gradient(135deg,#1c2a4d,#26365f 70%,#3a3f55)">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <div class="hero-rotulo text-[12px] font-semibold uppercase tracking-wider text-white/75 truncate">Fatura de ${e.monthShort(s)} · ${m(a.nome)}</div>
-                <div class="text-[2.4rem] leading-tight font-semibold tracking-tight tabular-nums mt-0.5">${e.brl(n)}</div>
+                <div class="text-[12px] font-semibold uppercase tracking-[.12em] truncate" style="color:#c6a45c">Fatura de ${o.monthShort(s)} · ${p(a.nome)}</div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                  <span class="text-[2.4rem] leading-tight font-bold tracking-tight tabular-nums">${o.brl(c)}</span>
+                  ${M}
+                </div>
               </div>
               <button data-act="config" class="icon-btn shrink-0 !text-white hover:!bg-white/10" aria-label="Configurar cartão" title="Configurar cartão">${Fin.icone("engrenagem","w-5 h-5")}</button>
             </div>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-white/85">
-              ${E}
-              <span>${l?`Vence ${e.date(l)}`:"Vencimento não configurado"}${p?` · fecha dia ${p}`:""}</span>
-            </div>
-            <p class="text-[13px] text-white/75">${t.length} ${t.length===1?"compra":"compras"}${$?` (${$} parcelada${$>1?"s":""})`:""}${P?` · ${P}`:""}${h?"":" · fatura passada"}</p>
+            <p class="text-[13px] text-white/75">${d?`Vence ${o.date(d)}`:"Vencimento não configurado"}${m?` · fecha dia ${m}`:""} · ${e.length} ${e.length===1?"compra":"compras"}${f?` (${f} parcelada${f>1?"s":""})`:""}${v?` · ${v}`:""}${h?"":" · fatura passada"}</p>
             ${a.limite?`
               <div class="pt-1">
-                <div class="flex justify-between text-[12px] text-white/75 mb-1"><span>Limite usado${u>=90?' · <b class="text-rose-200">quase esgotado</b>':u>=70?' · <b class="text-amber-200">atenção</b>':""}</span><span class="tabular-nums">${e.brl(f)} de ${e.brl(a.limite)}</span></div>
-                <div class="h-2 rounded-full bg-white/15 overflow-hidden" role="meter" aria-valuemin="0" aria-valuemax="${a.limite}" aria-valuenow="${f}" aria-label="Limite usado"><div class="h-full rounded-full" style="width:${u}%;background:${D}"></div></div>
-                <div class="text-[12px] text-white/70 mt-1">Disponível <b class="text-white tabular-nums">${e.brl(Math.max(0,a.limite-f))}</b> · inclui parcelas futuras</div>
+                <div class="h-2 rounded-full bg-white/15 overflow-hidden" role="meter" aria-valuemin="0" aria-valuemax="${a.limite}" aria-valuenow="${F}" aria-label="Limite usado"><div class="h-full rounded-full" style="width:${y}%;background:linear-gradient(90deg,#c6a45c,#f6ecd2)"></div></div>
+                <div class="flex justify-between gap-2 text-[12px] text-white/75 mt-1.5"><span>Disponível <b class="text-white tabular-nums">${o.brl(Math.max(0,a.limite-F))}</b>${y>=90?' · <b class="text-rose-200">quase esgotado</b>':y>=70?' · <b class="text-amber-200">atenção</b>':""}</span><span class="tabular-nums">${Math.round(y)}% do limite · ${o.brl(F)} de ${o.brl(a.limite)}</span></div>
+                <div class="text-[11px] text-white/55 mt-0.5">O limite usado inclui parcelas futuras.</div>
               </div>`:""}
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button data-act="nova-compra" class="min-h-[48px] rounded-2xl font-semibold inline-flex items-center justify-center gap-2" style="background:#c6a45c;color:#1e2b4a">${Fin.icone("mais","w-5 h-5")} Nova compra</button>
+              <a href="#/importar-fatura" class="min-h-[48px] rounded-2xl font-semibold inline-flex items-center justify-center gap-2 border border-white/25 bg-white/10 hover:bg-white/15 text-white">${Fin.icone("upload","w-5 h-5")} Importar fatura</a>
+            </div>
           </section>
 
           ${!a.diaFechamento||!a.diaVencimento?'<p class="text-sm bg-amber-50 rounded-2xl px-4 py-3"><span aria-hidden="true">!</span> Configure os dias de fechamento e vencimento para o app calcular as faturas. <button data-act="config" class="text-prim-700 font-semibold hover:underline">Configurar</button></p>':""}
-          ${y(a,s,n)?`<div class="bg-white rounded-2xl shadow-sm p-3 space-y-2">${y(a,s,n)}</div>`:""}
-          ${L(a)}
+          ${A(a,s,c)?`<div class="bg-white rounded-2xl shadow-sm p-3 space-y-2">${A(a,s,c)}</div>`:""}
+          ${O(a)}
 
-          <div class="grid grid-cols-2 gap-2">
-            <button data-act="nova-compra" class="btn btn-primary min-h-[48px]">${Fin.icone("mais","w-5 h-5")} Nova compra</button>
-            <a href="#/importar-fatura" class="btn btn-ghost min-h-[48px] bg-white shadow-sm">${Fin.icone("upload","w-5 h-5")} Importar fatura</a>
-          </div>
+          ${g.length?Fin.ui.dobra({grupo:"cartoes",id:"cats",icone:"pizza",cor:"orange",titulo:"Gastos por categoria",resumo:q,corpo:()=>Fin.charts.hbars(g.map(u=>({label:u.categoria,icone:u.icone,total:u.total})),{total:Math.max(c,.01)})}):""}
 
-          ${b.length?Fin.ui.dobra({grupo:"cartoes",id:"cats",icone:"pizza",cor:"orange",titulo:"Gastos por categoria",resumo:S,corpo:()=>Fin.charts.hbars(b.map(c=>({label:c.categoria,icone:c.icone,total:c.total})),{total:Math.max(n,.01)})}):""}
-
-          ${t.length||M?`
+          ${e.length||x?`
             <div class="flex items-center justify-between gap-3 px-1 pt-1">
-              <h2 class="text-[15px] font-semibold text-slate-800">${t.length?`Compras da fatura <span class="font-normal text-slate-500">(${t.length})</span>`:"Compras do cartão"}</h2>
-              ${M?'<button data-act="apagar-compras" class="text-xs font-semibold text-rose-700 hover:underline">Apagar compras…</button>':""}
+              <h2 class="text-[15px] font-semibold text-slate-800">${e.length?`Compras da fatura <span class="font-normal text-slate-500">(${e.length})</span>`:"Compras do cartão"}</h2>
+              ${x?'<button data-act="apagar-compras" class="text-xs font-semibold text-rose-700 hover:underline">Apagar compras…</button>':""}
             </div>`:""}
-          <div class="space-y-4">${k(t)}</div>
-        </div>`}d.addEventListener("click",a=>{const s=a.target.closest("[data-cartao]");if(s){Fin.state.cartao=s.dataset.cartao,Fin.router.render();return}const t=a.target.closest("[data-act]")?.dataset.act;if(!t)return;const n=o.cartao(Fin.state.cartao);if(t==="novo-cartao"&&Fin.forms.cartao.open(),t==="config"&&n&&Fin.forms.cartao.open(n.id),t==="nova-compra"&&Fin.forms.compra.open({cartao:Fin.state.cartao}),t==="apagar-compras"&&n&&Fin.forms.cartao.apagarCompras({cartao:n.nome,ym:Fin.state.mes}),t==="sync"&&n){const l=o.sincronizarPagamento(n,Fin.state.mes);Fin.ui.toast(`Pagamento da fatura: ${e.brl(l.valorPrevisto)}.`),Fin.router.refresh()}},{signal:i})}return{title:"Cartões",render:A}})();
+          <div class="space-y-4">${z(e)}</div>
+        </div>`}E(l,n)}function E(l,n){l.addEventListener("click",i=>{const a=i.target.closest("[data-cartao]");if(a){Fin.state.cartao=a.dataset.cartao||null,Fin.router.render(),window.scrollTo(0,0);return}const s=i.target.closest("[data-act]")?.dataset.act;if(!s)return;const e=r.cartao(Fin.state.cartao);if(s==="todos"){Fin.state.cartao=null,Fin.router.render(),window.scrollTo(0,0);return}if(s==="novo-cartao"&&Fin.forms.cartao.open(),s==="config"&&e&&Fin.forms.cartao.open(e.id),s==="nova-compra"&&Fin.forms.compra.open({cartao:Fin.state.cartao}),s==="apagar-compras"&&e&&Fin.forms.cartao.apagarCompras({cartao:e.nome,ym:Fin.state.mes}),s==="sync"&&e){const c=r.sincronizarPagamento(e,Fin.state.mes);Fin.ui.toast(`Pagamento da fatura: ${o.brl(c.valorPrevisto)}.`),Fin.router.refresh()}},{signal:n})}return{title:"Cartões",render:N}})();
