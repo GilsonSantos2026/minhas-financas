@@ -10,7 +10,7 @@
  * Ao publicar uma versão nova do app, troque VERSAO: o app mostra "Nova versão disponível".
  * Os DADOS não passam por aqui (ficam no LocalStorage do navegador).
  */
-const VERSAO = 'beta-2026-12-19.1250';
+const VERSAO = 'beta-2026-12-19.1317';
 // Canal beta (…/beta/sw.js): caches com outro prefixo — um canal nunca apaga o cache do outro.
 const BETA = self.location.pathname.includes('/beta/');
 const PFX = BETA ? 'financas-beta' : 'financas';
@@ -18,7 +18,7 @@ const CACHE_APP = `${PFX}-app-${VERSAO}`;
 const CACHE_CDN = `${PFX}-cdn-v1`;
 
 const ARQUIVOS_APP = [
-  './js/valoris-7914380eae.min.js', // pacote com os scripts do app (ferramentas/minificar)
+  './js/valoris-81f45089c1.min.js', // pacote com os scripts do app (ferramentas/minificar)
   './', './index.html', './privacidade.html', './termos.html', './manifest.webmanifest', './css/styles.css', './css/tailwind.css', './css/legal.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
    './js/canal.js','./js/tema.js',                 
@@ -31,6 +31,7 @@ const ARQUIVOS_APP = [
    
    
   ...['ok', 'happy', 'warning', 'alert', 'invest'].flatMap((e) => [`./icons/mascotes/${e}-val.webp`, `./icons/mascotes/${e}-tostao.webp`]),
+  './icons/mascotes/anim/val-acena-1-parado.webp', './icons/mascotes/anim/dupla-toca-1-parado.webp',
 ];
 
 // Bibliotecas do próprio site (js/vendor/, nome com versão → "cache primeiro").
@@ -40,7 +41,8 @@ const ARQUIVOS_APP = [
 const CDN_ESSENCIAIS = [
   './js/vendor/xlsx-0.20.3.full.min.js',
 ];
-const PASTA_VENDOR = '/js/vendor/';
+// Animações dos mascotes: baixadas na primeira vez que aparecem; o nome traz o número da versão.
+const PASTAS_FIXAS = ['/js/vendor/', '/icons/mascotes/anim/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -102,6 +104,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (!BETA && url.origin === self.location.origin && url.pathname.includes('/beta/')) return; // o beta tem o próprio SW
-  if (url.origin === self.location.origin && url.pathname.includes(PASTA_VENDOR)) event.respondWith(cachePrimeiro(req));
+  if (url.origin === self.location.origin && PASTAS_FIXAS.some((p) => url.pathname.includes(p))) event.respondWith(cachePrimeiro(req));
   else if (url.origin === self.location.origin) event.respondWith(redePrimeiro(req));
 });
