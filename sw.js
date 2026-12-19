@@ -10,7 +10,7 @@
  * Ao publicar uma versão nova do app, troque VERSAO: o app mostra "Nova versão disponível".
  * Os DADOS não passam por aqui (ficam no LocalStorage do navegador).
  */
-const VERSAO = '2026-12-19.2';
+const VERSAO = '2026-12-19.3';
 // Canal beta (…/beta/sw.js): caches com outro prefixo — um canal nunca apaga o cache do outro.
 const BETA = self.location.pathname.includes('/beta/');
 const PFX = BETA ? 'financas-beta' : 'financas';
@@ -18,7 +18,7 @@ const CACHE_APP = `${PFX}-app-${VERSAO}`;
 const CACHE_CDN = `${PFX}-cdn-v1`;
 
 const ARQUIVOS_APP = [
-  './js/valoris-81f45089c1.min.js', // pacote com os scripts do app (ferramentas/minificar)
+  './js/valoris-beb5ec8e7a.min.js', // pacote com os scripts do app (ferramentas/minificar)
   './', './index.html', './privacidade.html', './termos.html', './manifest.webmanifest', './css/styles.css', './css/tailwind.css', './css/legal.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
    './js/canal.js','./js/tema.js',                 
@@ -31,7 +31,7 @@ const ARQUIVOS_APP = [
    
    
   ...['ok', 'happy', 'warning', 'alert', 'invest'].flatMap((e) => [`./icons/mascotes/${e}-val.webp`, `./icons/mascotes/${e}-tostao.webp`]),
-  './icons/mascotes/anim/val-acena-1-parado.webp', './icons/mascotes/anim/dupla-toca-1-parado.webp',
+  ...['val-acena-1', 'val-livro-1', 'dupla-toca-1', 'dupla-investe-1', 'dupla-preocupa-1'].map((c) => `./icons/mascotes/anim/${c}-parado.webp`),
 ];
 
 // Bibliotecas do próprio site (js/vendor/, nome com versão → "cache primeiro").
