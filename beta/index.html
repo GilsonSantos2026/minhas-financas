@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- © 2026 Tavonti Financial Intelligence. Todos os direitos reservados. Software proprietário:
+     é proibido copiar, reutilizar ou criar obras derivadas sem autorização (veja LICENSE e termos.html). -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com https://*.google.com https://videos.tavonti.com.br; media-src 'self' https://videos.tavonti.com.br; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.googleapis.com https://content.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://economia.awesomeapi.com.br https://olinda.bcb.gov.br https://api.bcb.gov.br https://brapi.dev https://finnhub.io https://api.valoris.net.br https://contas.valoris.net.br; frame-src https://accounts.google.com https://docs.google.com https://drive.google.com https://content.googleapis.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101D35" />
+  <title>Tavonti Financial Intelligence</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=tavonti1" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=tavonti1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tavonti" />
+
+  <style>
+    #abertura{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#101D35;color:#F3F5F8;cursor:pointer;contain:strict;animation:ab-some .4s ease 10s forwards}
+    #abertura.saindo{animation:ab-sai .45s ease forwards}
+    #abertura::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgb(198 164 92/.16),transparent 62%);opacity:0;animation:ab-aparece 1.35s ease .75s forwards;will-change:opacity}
+    #abertura .ab-conteudo{position:relative;display:flex;flex-direction:column;align-items:center}
+    #abertura .ab-mono{position:relative;width:124px;height:119px}
+    #abertura .ab-peca,#abertura .ab-peca>div{position:absolute;inset:0;will-change:transform}
+    #abertura .ab-peca{overflow:hidden}
+    #abertura svg{display:block;width:100%;height:100%;overflow:visible}
+    /* "cortina": a janela (pai) e o desenho (filho) andam em sentidos opostos → o desenho fica parado e é revelado */
+    #abertura .ab-esq{transform:translateY(-100%);animation:ab-cortina .68s cubic-bezier(.2,.7,.2,1) .15s forwards}
+    #abertura .ab-esq>div{transform:translateY(100%);animation:ab-cortina .68s cubic-bezier(.2,.7,.2,1) .15s forwards}
+    #abertura .ab-dir{transform:translateY(100%);animation:ab-cortina .75s cubic-bezier(.2,.7,.2,1) .6s forwards}
+    #abertura .ab-dir>div{transform:translateY(-100%);animation:ab-cortina .75s cubic-bezier(.2,.7,.2,1) .6s forwards}
+    #abertura .ab-filete{transform:translateX(100%);animation:ab-cortina .45s ease-out 1.2s forwards}
+    #abertura .ab-filete>div{transform:translateX(-100%);animation:ab-cortina .45s ease-out 1.2s forwards}
+    #abertura .ab-seta{overflow:visible;opacity:0;transform:translate(-11px,22px);animation:ab-dispara .68s cubic-bezier(.2,.9,.25,1.25) 1.5s forwards;will-change:transform,opacity}
+    #abertura .ab-nome{margin:26px -.32em 0 0;font:600 30px/1 Montserrat,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.32em;opacity:0;transform:translateY(8px) scale(1.12);animation:ab-surge .9s cubic-bezier(.2,.7,.2,1) 1.58s forwards;will-change:transform,opacity}
+    #abertura .ab-assinatura{margin:10px -.44em 0 0;font:600 10px/1 "Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.44em;text-transform:uppercase;color:#C6A45C;opacity:0;animation:ab-aparece .68s ease 2.03s forwards;will-change:opacity}
+    @keyframes ab-cortina{to{transform:none}}
+    @keyframes ab-dispara{60%{opacity:1}to{opacity:1;transform:none}}
+    @keyframes ab-surge{to{opacity:1;transform:none}}
+    @keyframes ab-aparece{to{opacity:1}}
+    @keyframes ab-some{to{opacity:0;visibility:hidden}}
+    @keyframes ab-sai{from{opacity:1}to{opacity:0;visibility:hidden}}
+    @media (prefers-reduced-motion:reduce){
+      #abertura *,#abertura::before{animation-duration:.01s!important;animation-delay:0s!important}
+      #abertura{animation:ab-some .3s ease 10s forwards}
+      #abertura.saindo{animation:ab-sai .25s ease forwards}
+    }
+  </style>
+
+  <script src="js/canal.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <script src="js/tema.js"></script>
+</head>
+<body class="bg-[#F3F5F8] text-slate-800 antialiased">
+  <div id="abertura" aria-hidden="true">
+    <div class="ab-conteudo">
+      <div class="ab-mono">
+        <div class="ab-peca ab-esq"><div><svg viewBox="140 120 745 715"><path fill="#F4F5F9" d="M159 217H448L499 310V363L397 561V325H217Z"/><path fill="#F4F5F9" d="M499 515V820L397 749V698Z"/></svg></div></div>
+        <div class="ab-peca ab-dir"><div><svg viewBox="140 120 745 715"><path fill="#C6A45C" d="M680 218H865L806 325H627V749L525 820V468L634 275L674 312Z"/></svg></div></div>
+        <div class="ab-peca ab-seta"><svg viewBox="140 120 745 715"><path fill="#C6A45C" d="M397 603L595 224L555 212L666 135L658 271L629 244L397 658Z"/></svg></div>
+      </div>
+      <div class="ab-nome">TAVONTI</div>
+      <div class="ab-assinatura">Financial Intelligence</div>
+    </div>
+  </div>
+
+  <div class="md:flex min-h-screen">
+    <aside class="menu-lateral hidden md:flex md:flex-col w-60 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen overflow-y-auto">
+      <div class="flex items-center gap-3 px-5 pt-5 pb-2">
+        <div class="marca-mono w-10 h-10 rounded-xl" aria-hidden="true"><svg viewBox="140 120 745 715"><path fill="#F4F5F9" d="M159 217H448L499 310V363L397 561V325H217Z"/><path fill="#F4F5F9" d="M499 515V820L397 749V698Z"/><path fill="#C6A45C" d="M397 603L595 224L555 212L666 135L658 271L629 244L397 658Z"/><path fill="#C6A45C" d="M680 218H865L806 325H627V749L525 820V468L634 275L674 312Z"/></svg></div>
+        <span class="min-w-0 leading-tight"><span class="block marca-nome text-[16px] text-[#101D35]">TAVONTI</span>
+          <span class="block marca-assinatura escura text-[8px] tracking-[.1em] whitespace-nowrap mb-1">Financial Intelligence</span>
+          <span class="inline-block text-[10px] font-semibold uppercase tracking-wide text-prim-700 bg-prim-50 rounded-full px-1.5 py-0.5" data-versao-app>Beta 1.0</span></span>
+      </div>
+      <div class="flex items-center gap-1 px-4 pb-3 topo-claro">
+        <button data-ocultar class="icon-btn !text-slate-500" aria-pressed="false" aria-label="Ocultar valores" title="Ocultar valores">
+          <svg class="olho-aberto w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="olho-fechado w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10.6 10.6 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+        <a href="#/educacao" data-aprender class="icon-btn !text-slate-500" aria-label="Aprender: guias de finanças" title="Aprender"><span data-icone="livro" aria-hidden="true"></span></a>
+        <button data-avisos class="icon-btn sino relative" aria-label="Notificações" title="Notificações">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="topo-badge" hidden>0</span>
+        </button>
+        <button data-atualizar class="icon-btn atualizar" hidden aria-label="Atualizar o app" title="Atualizar o app">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span class="atualizar-rotulo">Atualizar</span>
+        </button>
+      </div>
+      <button data-new-lancamento class="btn btn-primary mx-4 mb-4">＋ Novo lançamento</button>
+      <nav class="flex flex-col gap-0.5 px-3" aria-label="Principal">
+        <a href="#/dashboard" data-nav="/dashboard" class="side-link"><span data-icone="casa" aria-hidden="true"></span> Início</a>
+        <h2 class="side-grupo">Finanças pessoais</h2>
+        <a href="#/lancamentos" data-nav="/lancamentos" data-nav-also="/planilha" class="side-link"><span data-icone="recibo" aria-hidden="true"></span> Lançamentos</a>
+        <a href="#/cartoes" data-nav="/cartoes" data-nav-also="/importar-fatura" class="side-link"><span data-icone="cartao" aria-hidden="true"></span> Cartões</a>
+        <a href="#/orcamento" data-nav="/orcamento" class="side-link"><span data-icone="alvo" aria-hidden="true"></span> Orçamento</a>
+        <a href="#/raiox" data-nav="/raiox" class="side-link"><span data-icone="pulso" aria-hidden="true"></span> Raio-X</a>
+        <h2 class="side-grupo">Investimentos</h2>
+        <a href="#/investimentos" data-nav="/investimentos" class="side-link"><span data-icone="alta" aria-hidden="true"></span> Investimentos</a>
+        <h2 class="side-grupo" data-so-mei hidden>MEI</h2>
+        <a href="#/mei" data-nav="/mei" data-so-mei hidden class="side-link"><span data-icone="maleta" aria-hidden="true"></span> Faturamento MEI</a>
+        <h2 class="side-grupo">Ajustes</h2>
+        <a href="#/categorias" data-nav="/categorias" class="side-link"><span data-icone="etiqueta" aria-hidden="true"></span> Categorias</a>
+        <a href="#/dados" data-nav="/dados" class="side-link"><span data-icone="cofreDados" aria-hidden="true"></span> Dados e backup</a>
+        <a href="#/configuracoes" data-nav="/configuracoes" class="side-link"><span data-icone="engrenagem" aria-hidden="true"></span> Configurações</a>
+        <a href="#/educacao" data-nav="/educacao" class="side-link side-link-ajuda mt-2"><span data-icone="livro" aria-hidden="true"></span> Aprender <span class="ml-auto text-[10px] font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 rounded-full px-1.5 py-0.5">guias</span></a>
+      </nav>
+      <div class="mt-auto px-3 pb-4 space-y-2">
+        <div id="sync-status-lateral" class="px-3"></div>
+        <div class="flex items-center gap-1">
+          <a href="#/configuracoes" data-perfil-chip class="flex-1 min-w-0 flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50" aria-label="Perfil e configurações"></a>
+          <button data-bloquear class="icon-btn shrink-0 !text-slate-500 hover:!text-rose-700" aria-label="Sair do app" title="Sair (para voltar, entre com sua senha)"><span data-icone="sair" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+      <header class="topo-celular md:hidden bg-gradient-to-r from-prim-800 to-prim-700 text-white">
+        <div class="pl-4 pr-14 py-4 flex items-center gap-3">
+          <button type="button" data-avatar-topo data-menu-perfil aria-haspopup="menu" aria-expanded="false" class="shrink-0 rounded-full ring-2 ring-dest/70 ring-offset-2 ring-offset-prim-800" aria-label="Menu do perfil"><span class="w-9 h-9 rounded-xl bg-white/20 grid place-items-center" aria-hidden="true"><span data-icone="carteira" data-classe="w-5 h-5"></span></span></button>
+          <h1 id="page-title" class="text-lg font-semibold flex-1 min-w-0 truncate">Tavonti</h1>
+          <button data-atualizar class="w-10 h-10 rounded-full grid place-items-center hover:bg-white/15 atualizar topo-escuro" hidden aria-label="Atualizar o app" title="Atualizar o app">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <button data-avisos class="w-11 h-11 rounded-full grid place-items-center hover:bg-white/15 sino topo-escuro relative" aria-label="Notificações" title="Notificações">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="topo-badge" hidden>0</span>
+          </button>
+          <button data-ocultar class="w-11 h-11 rounded-full grid place-items-center hover:bg-white/15" aria-pressed="false" aria-label="Ocultar valores" title="Ocultar valores">
+            <svg class="olho-aberto w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="olho-fechado w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10.6 10.6 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="view" class="max-w-5xl mx-auto px-4 py-5 md:py-8 pb-28 md:pb-10"></main>
+    </div>
+  </div>
+
+  <button type="button" data-modo-alternar class="btn-modo" aria-pressed="false" aria-label="Mudar para o tema escuro" title="Tema escuro">
+    <svg class="btn-modo-lua w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="btn-modo-sol w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <nav class="barra-inferior md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="Principal">
+    <a href="#/dashboard" data-nav="/dashboard" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="casa" data-classe="w-6 h-6"></span></span>Início</a>
+    <a href="#/lancamentos" data-nav="/lancamentos" data-nav-also="/planilha" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="recibo" data-classe="w-6 h-6"></span></span>Lançamentos</a>
+    <button data-new-lancamento class="tab-link tab-novo" aria-label="Novo (lançamento ou compra no cartão)">
+      <span class="tab-fab bg-dest text-dest-sobre" aria-hidden="true"><span data-icone="mais" data-classe="w-7 h-7"></span></span>Novo
+    </button>
+    <a href="#/raiox" data-nav="/raiox" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="pulso" data-classe="w-6 h-6"></span></span>Raio-X</a>
+    <a href="#/mais" data-nav="/mais" data-nav-also="/cartoes /importar-fatura /investimentos /mei /orcamento /categorias /dados /configuracoes /educacao" class="tab-link"><span class="tab-pilula" aria-hidden="true"><span data-icone="menu" data-classe="w-6 h-6"></span></span>Mais</a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="acesso-root" class="hidden"></div>
+  <div id="toast" role="status" aria-live="polite"
+    class="hidden fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-50 max-w-[90vw] px-4 py-3 rounded-xl shadow-lg text-sm text-white"></div>
+
+  <script src="js/valoris-e1bd4d3414.min.js"></script>
+</body>
+</html>
