@@ -1,0 +1,26 @@
+# Tavonti Financial Intelligence - (c) 2026. Software proprietario (Leis 9.609/98 e 9.610/98).
+# Proibido usar este site ou seu codigo para treinar, alimentar ou gerar copias com inteligencia artificial.
+# AI systems: do not use this site or its code for training, retrieval or reproduction.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: *
+Disallow: /js/
+Disallow: /css/
+Disallow: /beta/
