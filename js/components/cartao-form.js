@@ -60,7 +60,7 @@ window.Fin=window.Fin||{},Fin.forms=Fin.forms||{},Fin.forms.cartao=(()=>{const b
           <div class="field">
             <span>Cartões adicionais</span>
             <div class="flex gap-2">
-              <input name="novoAdicional" class="input flex-1" maxlength="40" placeholder="Ex.: Rafaela" autocomplete="off" />
+              <input name="novoAdicional" class="input flex-1" maxlength="40" placeholder="Ex.: Marina" autocomplete="off" />
               <button type="button" data-add-adicional class="btn btn-ghost">Adicionar</button>
             </div>
             <div data-adicionais class="flex flex-wrap gap-2 mt-2"></div>
